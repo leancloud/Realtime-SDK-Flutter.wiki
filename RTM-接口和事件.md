@@ -17,12 +17,16 @@ IMClient(String clientId);
 IMClient(AVUser user);
 
 // 创建会话
-Future<Conversation> createConversation(String name, List<String> clientIdList, { bool isUnique = true });
+Future<Conversation> createConversation(String name, 
+    List<String> clientIdList, 
+    { bool isUnique = true, 
+      Map<String, dynamic> attributeMap });
 
 // 查询会话
 Future<Conversation> getConversation(String id);
 
-// 接收消息
+// 修改属性
+void updateAttribute(String key, dynamic value);
 
 ```
 
@@ -97,7 +101,7 @@ Future<void> leave();
 Future<void> remove(List<String> memberIdList);
 
 // 发送消息
-Future<Void> sendMesssage(Message message);
+Future<Void> send(Message message);
 ```
 
 ### ChatRoom : Conversation
@@ -114,14 +118,52 @@ Future<Void> sendMesssage(Message message);
 
 #### 属性
 
+```dart
+String id;
+
+// 会话 Id
+String cId;
+
+// 发送者 Id
+String fromId;
+
+// 发送时间
+DateTime timestamp;
+
+// 送达时间
+DateTime deliveredAt;
+
+// 消息状态（枚举：None, SENDING, SENT, DELIVERED, FAILED）
+MessageStatus status;
+```
+
 #### 方法
 
 ### TextMessage : Message
 
-### ImageMessage : Message
+#### 属性
 
-### AudioMessage : Message
+```dart
+// 消息内容
+String text;
+```
 
-### VideoMessage : Message
+### FileMessage : Message
+
+### ImageMessage : FileMessage
+
+#### 属性
+
+```dart
+
+```
+
+### AudioMessage : FileMessage
+
+### VideoMessage : FileMessage
 
 ### LocationMessage : Message
+
+## 其他
+
+### 签名
