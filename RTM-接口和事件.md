@@ -14,6 +14,7 @@ String id;
 ```dart
 // 创建用户
 Client(String clientId);
+
 // 与「存储」相关
 Client(AVUser user);
 
@@ -73,8 +74,8 @@ Function onUnmuted(String operatorId);
 // 会话成员被拉黑
 Function onMemberBlocked(List<String> memberIdList, String operatorId);
 
-// 会话成员信息变更，这个事件 iOS SDK 没有
-// Function onMemberInfoUpdated();
+// 会话成员信息变更，iOS 和 Android 参数不一样
+Function onMemberInfoUpdated();
 
 // 会话新成员加入
 Function onMemberJoined(List<String> memberIdList, String operatorId);
