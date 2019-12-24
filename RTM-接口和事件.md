@@ -186,6 +186,32 @@ Future<void> updateMessage(Message oldMessage, Message newMessage);
 
 // 拉黑某人
 Future<void> block(List<String> memberIdList);
+
+// 获取成员数量
+Future<int> getMemberCount();
+
+// 获取最后一条消息
+Future<Message> getLastMessage();
+
+// 获取成员信息
+Future<MemberInfo> getMemberInfo(String memberId);
+
+// 获取黑名单
+Future<List<String>> getBlockedMemberIdList(int offset, int limit);
+
+// 获取禁言用户名单
+Future<List<String>> getMutedMemberIdList(int offset, int limit);
+
+// 查询消息
+Future<List<Message>> queryMessageList({ int limit = 100 });
+
+// 获取某种类型的消息
+Future<List<Message>> queryMessageListWithType(MessageType type, { int limit = 100 });
+
+// TODO 从旧往新查询消息
+
+// TODO 从某一时间戳往某个方向查询消息
+
 ```
 
 ### ChatRoom : Conversation
@@ -307,3 +333,32 @@ GeoPoint location;
 ### 会话查询
 
 这部分实现和「存储」关联比较大
+
+### 消息查询数据类
+
+MessageInterval
+
+#### 属性
+
+```dart
+// 起始
+MessageIntervalBound startIntervalBound;
+
+// 结束
+MessageIntervalBound endIntervalBound;
+```
+
+MessageIntervalBound
+
+#### 属性
+
+```dart
+// 消息 Id
+String messageId;
+
+// 时间戳
+long timestamp;
+
+// 是否闭区间
+bool closed;
+```
