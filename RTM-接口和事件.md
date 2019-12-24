@@ -262,14 +262,22 @@ DateTime deliveredAt;
 
 // 消息状态（枚举：None, SENDING, SENT, DELIVERED, FAILED）
 MessageStatus status;
+```
 
+### BinaryMessage
+
+### TypedMessage
+
+#### 属性
+
+```dart
 // 自定义属性
 Map<String, dynamic> attributeMap;
 ```
 
 #### 方法
 
-### TextMessage : Message
+### TextMessage : TypedMessage
 
 #### 属性
 
@@ -278,7 +286,7 @@ Map<String, dynamic> attributeMap;
 String text;
 ```
 
-### FileMessage : Message
+### FileMessage : TypedMessage
 
 #### 属性
 
