@@ -22,12 +22,6 @@ Future<Conversation> createConversation(String name, List<String> clientIdList, 
 // 查询会话
 Future<Conversation> getConversation(String id);
 
-// 加入会话
-
-// 退出会话
-
-// 踢出会话
-
 // 接收消息
 
 ```
@@ -46,6 +40,12 @@ Future<Conversation> getConversation(String id);
 // 会话 Id
 String id;
 
+// 唯一 Id
+String uniqueId;
+
+// 是否是唯一会话
+bool isUnique;
+
 // 名字
 String name;
 
@@ -54,9 +54,48 @@ String creatorId;
 
 // 成员 id 列表
 List<String> memberIdList;
+
+// 创建时间
+DateTime createdAt;
+
+// 更新时间
+DateTime updatedAt;
+
+// 自定义属性
+Map<String, dynamic> attributeMap;
+
+// 最后一条消息
+Mesage lastMessage;
+
+// 是否静音
+bool isMuted;
+
+// 未读消息数量
+int unreadMessageCount;
+
+// 未读消息是否 @ 了当前的 Client
+bool isUnreadMessageContainMention;
+
+// 会话是否过期
+bool isOutdated;
+
+// 会话所属的 Client
+IMClient client;
+
 ```
 
+#### 方法
+
 ```dart
+// 加入会话
+Future<void> join();
+
+// 退出会话
+Future<void> leave();
+
+// 踢出会话
+Future<void> remove(List<String> memberIdList);
+
 // 发送消息
 Future<Void> sendMesssage(Message message);
 ```
