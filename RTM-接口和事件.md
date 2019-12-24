@@ -208,9 +208,11 @@ Future<List<Message>> queryMessageList({ int limit = 100 });
 // 获取某种类型的消息
 Future<List<Message>> queryMessageListWithType(MessageType type, { int limit = 100 });
 
-// TODO 从旧往新查询消息
+// 获取指定时间区间内的消息
+Future<List<Message>> queryMessageListWithType(MessageInterval interval, MessageQueryDirection direction, { int limit = 100 });
 
-// TODO 从某一时间戳往某个方向查询消息
+// 客户端消息缓存在 Swift 上实现机制不一样
+
 
 ```
 
