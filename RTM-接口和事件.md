@@ -16,11 +16,21 @@ String id;
 IMClient(String clientId);
 IMClient(AVUser user);
 
-// 创建会话
+// 创建普通会话
 Future<Conversation> createConversation(String name, 
     List<String> clientIdList, 
     { bool isUnique = true, 
       Map<String, dynamic> attributeMap });
+
+// 创建聊天室
+Future<ChatRoom> createChatRoom(String name, 
+    List<String> clientIdList, 
+    { bool isUnique = true, 
+      Map<String, dynamic> attributeMap });
+
+// 创建临时会话
+Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdList, 
+    int ttl);
 
 // 查询会话
 Future<Conversation> getConversation(String id);
@@ -106,7 +116,7 @@ Future<Void> send(Message message);
 
 ### ChatRoom : Conversation
 
-### ServiceConversation : Conversation
+### SystemConversation : Conversation
 
 ### TemporaryConversation : Conversation
 
