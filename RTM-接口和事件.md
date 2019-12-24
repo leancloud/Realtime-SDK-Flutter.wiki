@@ -34,10 +34,6 @@ Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdL
 
 // 查询会话
 Future<Conversation> getConversation(String id);
-
-// 修改属性
-void updateAttribute(String key, dynamic value);
-
 ```
 
 退出
@@ -112,13 +108,22 @@ Future<void> remove(List<String> memberIdList);
 
 // 发送消息
 Future<Void> send(Message message);
+
+// 修改属性
+void updateAttribute(String key, dynamic value);
 ```
 
 ### ChatRoom : Conversation
 
+聊天室
+
 ### SystemConversation : Conversation
 
+系统消息：智能机器人，公众号，服务号
+
 ### TemporaryConversation : Conversation
+
+临时会话
 
 ### 其他
 
@@ -145,6 +150,9 @@ DateTime deliveredAt;
 
 // 消息状态（枚举：None, SENDING, SENT, DELIVERED, FAILED）
 MessageStatus status;
+
+// 自定义属性
+Map<String, dynamic> attributeMap;
 ```
 
 #### 方法
@@ -160,20 +168,58 @@ String text;
 
 ### FileMessage : Message
 
+#### 属性
+
+```dart
+// 文件元数据
+Map<String, dynamic> metaData;
+```
+
 ### ImageMessage : FileMessage
 
 #### 属性
 
 ```dart
+// 宽度
+int width;
 
+// 高度
+int height;
 ```
 
 ### AudioMessage : FileMessage
 
+#### 属性
+
+```dart
+// 时长
+double duration;
+```
+
 ### VideoMessage : FileMessage
 
+#### 属性
+
+```dart
+// 时长
+double duration;
+```
+
 ### LocationMessage : Message
+
+#### 属性
+
+```dart
+// 位置，与「存储相关」
+GeoPoint location;
+```
+
+### RecalledMessage : Message
 
 ## 其他
 
 ### 签名
+
+### 会话查询
+
+这部分实现和「存储」关联比较大
