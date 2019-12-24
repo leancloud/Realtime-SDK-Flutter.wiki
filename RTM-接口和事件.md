@@ -1,6 +1,6 @@
 ## 用户
 
-### IMClient
+### Client
 
 #### 属性
 
@@ -13,8 +13,8 @@ String id;
 
 ```dart
 // 创建用户
-IMClient(String clientId);
-IMClient(AVUser user);
+Client(String clientId);
+Client(AVUser user);
 
 // 创建普通会话
 Future<Conversation> createConversation(String name, 
@@ -34,11 +34,83 @@ Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdL
 
 // 查询会话
 Future<Conversation> getConversation(String id);
+
+// 退出
+Future<void> close();
 ```
 
-退出
+#### 事件
 
-联网状态变化通知
+```dart
+// 连接相关
+// 连接断开事件
+Function onConnectionPaused(Client client);
+
+// 连接恢复事件
+Function onConnectionResume(Client client);
+
+// 单点登录被踢下线事件
+Function onClientOffline(Client client, int code);
+
+// 会话相关，以下事件都包含 Client 和 Conversation 参数
+// 被拉黑
+Function onBlocked(String operatorId);
+
+// 被移除黑名单
+Function onUnblocked(String operatorId);
+
+// 会话属性变化
+Function onInfoChanged(Map<String, dynamic> attributeMap, String operatorId);
+
+// 被邀请加入会话
+Function onInvited(String operatorId);
+
+// 被踢出会话
+Function onKicked(String operatorId);
+
+// 被禁言
+Function onMuted(String operatorId);
+
+// 被解除禁言
+Function onUnmuted(String operatorId);
+
+// 会话成员被拉黑
+Function onMemberBlocked(List<String> memberIdList, String operatorId);
+
+// 会话成员信息变更
+// Function onMemberInfoUpdated();
+
+// 会话新成员加入
+Function onMemberJoined(List<String> memberIdList, String operatorId);
+
+// 会话成员离开
+Function onMemberLeft(List<String> memberIdList, String operatorId);
+
+// 会话成员被禁言
+Function onMemberMuted(List<String> memberIdList, String operatorId);
+
+// 会话成员被移除黑名单
+Function onMemberUnblocked(List<String> memberIdList, String operatorId);
+
+// 会话成员被解除禁言
+Function onMemberUnmuted(List<String> memberIdList, String operatorId);
+
+// 会话消息被撤回
+Function onMessageRecalled(Message message);
+
+// 会话消息被更新（修改）
+Function onMessageUpdated(Message message);
+
+// 会话未读消息数量更新
+Function onUnreadMessagesCountUpdated();
+
+// 消息相关
+// 收到消息
+Function onMessage(Message message, Conversation conversation, Client client);
+
+// 收到消息回执
+Function onMessageReceipt(Message message, Conversation conversation, Client client);
+```
 
 ## 会话
 
@@ -75,7 +147,7 @@ DateTime updatedAt;
 Map<String, dynamic> attributeMap;
 
 // 最后一条消息
-Mesage lastMessage;
+Message lastMessage;
 
 // 是否静音
 bool isMuted;
@@ -90,7 +162,7 @@ bool isUnreadMessageContainMention;
 bool isOutdated;
 
 // 会话所属的 Client
-IMClient client;
+Client client;
 
 ```
 
@@ -107,10 +179,16 @@ Future<void> leave();
 Future<void> remove(List<String> memberIdList);
 
 // 发送消息
-Future<Void> send(Message message);
+Future<Void> send(Message message, { MessageOption option });
 
 // 修改属性
 void updateAttribute(String key, dynamic value);
+
+// 修改消息
+Future<void> updateMessage(Message oldMessage, Message newMessage);
+
+// 拉黑某人
+Future<void> block(List<String> memberIdList);
 ```
 
 ### ChatRoom : Conversation
@@ -124,8 +202,6 @@ void updateAttribute(String key, dynamic value);
 ### TemporaryConversation : Conversation
 
 临时会话
-
-### 其他
 
 ## 消息
 
