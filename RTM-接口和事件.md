@@ -14,25 +14,21 @@ String id;
 ```dart
 // 创建用户
 Client(String clientId);
+// 与「存储」相关
 Client(AVUser user);
 
 // 创建普通会话
-Future<Conversation> createConversation(String name, 
-    List<String> clientIdList, 
-    { bool isUnique = true, 
-      Map<String, dynamic> attributeMap });
+Future<Conversation> createConversation(String name, List<String> clientIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
 
 // 创建聊天室
-Future<ChatRoom> createChatRoom(String name, 
-    List<String> clientIdList, 
-    { bool isUnique = true, 
-      Map<String, dynamic> attributeMap });
+Future<ChatRoom> createChatRoom(String name, List<String> clientIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
 
 // 创建临时会话
-Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdList, 
-    int ttl);
+Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdList, int ttl);
 
-// 查询会话
+// 获取会话
+Conversation getConversation(String id);
+
 Future<Conversation> getConversation(String id);
 
 // 退出
@@ -77,7 +73,7 @@ Function onUnmuted(String operatorId);
 // 会话成员被拉黑
 Function onMemberBlocked(List<String> memberIdList, String operatorId);
 
-// 会话成员信息变更
+// 会话成员信息变更，这个事件 iOS SDK 没有
 // Function onMemberInfoUpdated();
 
 // 会话新成员加入
@@ -193,15 +189,26 @@ Future<void> block(List<String> memberIdList);
 
 ### ChatRoom : Conversation
 
-聊天室
 
-### SystemConversation : Conversation
+### ServiceConversation : Conversation
 
-系统消息：智能机器人，公众号，服务号
+```dart
+// 获取订阅用户数，iOS SDK 不支持
+Future<int> getSubscriberCount();
+
+// 订阅
+Future<void> subscribe();
+
+// 退订
+Future<void> unsubscribe();
+```
 
 ### TemporaryConversation : Conversation
 
-临时会话
+```dart
+// 是否过期
+bool isExpired();
+```
 
 ## 消息
 
@@ -286,7 +293,7 @@ double duration;
 #### 属性
 
 ```dart
-// 位置，与「存储相关」
+// 位置，与「存储」相关
 GeoPoint location;
 ```
 
