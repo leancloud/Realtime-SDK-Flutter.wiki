@@ -1,9 +1,16 @@
 ## 代理方式
 
 Flutter 提供接口和事件的封装；Platform 提供具体实现。
+
 由于 Flutter 与 Platform 通信支持基础类型和 List，Map 参数。所以，自定义类型将通过 Map 方式通信，则 Flutter 需要针对自定义类型做序列化支持；Platform Bridge 也需要将原生的自定义类型。
 
 ### Flutter
+
+### Platform
+
+### 代码示例
+
+#### Flutter
 
 ```dart
 // Dart 会话类
@@ -45,10 +52,9 @@ class Client {
 }
 ```
 
-### Platform
+#### Android
 
 ```java
-// Java 桥接方法
 @Override
 public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
   if (call.method.equals("createConversation")) {
@@ -76,8 +82,9 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 }
 ```
 
+#### iOS
+
 ```objective-c
-// iOS 桥接方法
 // 略，这里主要体现还需要和 java 相等的工作量
 ```
 
@@ -90,16 +97,19 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 #### MethodChannel 静态性
 
 由于 Flutter 对象和 Platform 对象没有引用关系，**只能靠 id 映射**。
+
 所以，如果要修改消息，在 Platform Bridge 层，需要知道 Client Id，Conversation Id，Message Id 所有链条参数，才能在内存缓存中找到具体的消息对象。
 
 #### 对象的生命周期
 
 Flutter 和 Platform 中的对象间没有引用关系，导致生命周期不一致。
+
 所以对于两侧的通信，都属于「无状态」调用。
 
 ## 直接实现
 
 Flutter 提供具体实现；Platform 提供平台数据和特性。
+
 Flutter 侧提供「一致」的策略，如应用切到后台，立刻断开 RTM 长连接；恢复前台后，立刻重连。
 
 ### Flutter
@@ -117,6 +127,8 @@ Flutter 侧提供「一致」的策略，如应用切到后台，立刻断开 RT
 
 ### 代码示例
 
+#### Flutter
+
 ```dart
 // Dart Installation 
 class Installation : Object {
@@ -130,6 +142,8 @@ class Installation : Object {
   }
 }
 ```
+
+#### Android
 
 ```java
 // FlutterApplication 用于初始化步骤
@@ -155,6 +169,8 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
   }
 }
 ```
+
+#### iOS
 
 ```objective-c
 // FlutterAppDelegate
