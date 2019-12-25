@@ -18,6 +18,9 @@ Client(String clientId);
 // 与「存储」相关
 Client(AVUser user);
 
+// 建立连接
+Future<Client> open();
+
 // 创建普通会话
 Future<Conversation> createConversation(String name, List<String> clientIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
 
