@@ -95,10 +95,6 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 // 略，这里主要体现还需要和 java 相等的工作量
 ```
 
-### 接口调用 / 事件回调
-
-开发点基本上与「序列化」部分类似。
-
 ### 问题总结
 
 #### MethodChannel 静态性
