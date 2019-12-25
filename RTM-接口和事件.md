@@ -349,7 +349,7 @@ GeoPoint location;
 
 ### 会话查询
 
-这部分实现和「存储」关联比较大
+ConversationQuery
 
 ### 消息查询数据类
 
