@@ -75,7 +75,7 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 }
 ```
 
-```objc
+```objective-c
 // iOS 桥接方法
 // 略，这里主要体现还需要和 java 相等的工作量
 ```
@@ -113,16 +113,76 @@ Flutter 侧提供「一致」的策略，如应用切到后台，立刻断开 RT
 - Android 需要提供一个独立的 PushService，包括后台长连接和厂商推送功能，可通过提供 FlutterApplication 做初始化。
 - iOS 需要注册 APNs，提供 Device Token 的获取和缓存功能。
 
-### MethodChannel
+### 代码示例
 
+```dart
+// Dart Installation 
+class Installation : Object {
+  // 属性
+  ...
 
+  Future<void> save() async {
+    Map<String, dynamic> deviceInfo = await platform.invokeMethod('getDeviceInfo');
+    // 遍历 deviceInfo 后执行保存请求
+
+  }
+}
+```
+
+```java
+// FlutterApplication 用于初始化步骤
+public class FlutterApplication : Application {
+  public void onCreate() {
+    // 初始化并缓存设备参数，如厂商信息，设备 Id
+    ...
+  }
+}
+
+// Java 桥接方法
+@Override
+public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
+  if (call.method.equals("getDeviceInfo")) {
+    Map<String, Object> deviceInfo = new HashMap<String, Object>();
+    // 在 FlutterApplication 初始化时拿到的厂商信息
+    deviceInfo.put('vender', 'xiaomi/huawei/oppo/vivo');
+    // 设备唯一 Id
+    deviceInfo.put('device_token', deviceId);
+    result.success(deviceInfo);
+  } else {
+    result.notImplemented();
+  }
+}
+```
+
+```objective-c
+// FlutterAppDelegate
+- (BOOL)application:(UIApplication *)application
+    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  // 初始化并请求 Device Token
+  ...
+}
+
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+  // 将 deviceToken 缓存到内存中，后续提供给 Flutter 使用
+}
+
+// iOS 桥接方法
+- (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {
+  if ([@"getDeviceInfo" isEqualToString:call.method]) {
+    // 将初始化时的缓存下的 Device Token 返回
+    result(deviceToken);
+  } else {
+    result(FlutterMethodNotImplemented);
+  }
+}
+```
 
 ## 调试及测试
 
 - 代理方式的调试，需要有 Native 支持.
 - 直接实现可直接通过 flutter 单元测试完成大部分，平台相关部分需要 Native 支持（如推送）。
 
-## 关于跨平台其他需求，如 .Net
+## 关于其他跨平台需求，如 .Net
 
 .Net SDK 是「直接实现」的，好处如下：
 - 可以在 Unity Editor 环境下（Windows/MacOS）直接开发；反之如果依赖于 Native，则需要打包成 xcode 工程，再编译到 iOS 上。 
