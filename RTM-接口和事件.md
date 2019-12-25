@@ -350,6 +350,36 @@ GeoPoint location;
 
 ### 签名
 
+Signature
+
+#### 属性
+
+```dart
+// 签名
+String signature;
+
+// 时间戳
+long timestamp;
+
+// 随机字符串
+String nonce;
+```
+
+SignatureFactory
+
+#### 方法
+
+```dart
+// 登录签名
+Future<Signature> loginSignature(String clientId);
+
+// 会话相关签名
+Future<Signature> getConversationSignature(String clientId, String conversationId, List<String> targetIdList,  String action);
+
+// 黑名单相关签名
+Future<Signature> getBlacklistSignature(String clientId, String conversationId, List<String> targetIdList, String action); 
+```
+
 ### 会话查询
 
 ConversationQuery
