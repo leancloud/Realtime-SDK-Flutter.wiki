@@ -22,13 +22,13 @@ Client(AVUser user);
 Future<Client> open();
 
 // 创建普通会话
-Future<Conversation> createConversation(String name, List<String> clientIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
+Future<Conversation> createConversation(String name, List<String> memberIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
 
 // 创建聊天室
-Future<ChatRoom> createChatRoom(String name, List<String> clientIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
+Future<ChatRoom> createChatRoom(String name, List<String> memberIdList, { bool isUnique = true, Map<String, dynamic> attributeMap });
 
 // 创建临时会话
-Future<TemporaryConversation> createTemporaryConversation(List<String> clientIdList, int ttl);
+Future<TemporaryConversation> createTemporaryConversation(List<String> memberIdList, int ttl);
 
 // 获取会话
 Conversation getConversation(String id);
