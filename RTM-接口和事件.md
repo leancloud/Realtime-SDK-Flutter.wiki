@@ -266,6 +266,13 @@ MessageStatus status;
 
 ### BinaryMessage
 
+#### 属性
+
+```dart
+// 二进制数据
+ByteBuffer buffer;
+```
+
 ### TypedMessage
 
 #### 属性
