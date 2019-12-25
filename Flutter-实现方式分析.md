@@ -109,6 +109,12 @@ Flutter 和 Platform 中的对象间没有引用关系，导致生命周期不�
 
 所以对于两侧的通信，都属于「无状态」调用。
 
+#### 调试及测试
+
+强依赖于 Platform 的实现。
+
+Flutter 支持 VSCode 热加载到设备上调试；但是这种代理模式不太适合 Unity Editor。
+
 ## 直接实现
 
 Flutter 提供具体实现；Platform 提供平台数据和特性。
@@ -198,12 +204,10 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 }
 ```
 
-## 调试及测试
+## 其他跨平台方案的经验
 
-- 代理方式的调试，需要有 Platform 支持.
-- 直接实现可直接通过 flutter 单元测试完成大部分，平台相关部分需要 Platform 支持（如推送）。
+.Net 在 Unity 中扮演的角色和 Flutter 差不多，我们使用 .Net 重新开发了一套 SDK 带来的好处是用户可以在 Unity Editor 中就可以直接调试（基于 .Net 在 Windows/MacOS 的实现），而不必打包成 Xcode/Android Studio 工程，再编译到设备上测试。
 
-## 关于其他跨平台需求，如 .Net
+希望借 Flutter 的开发，可以统一平台相关的接口。这样，.Net 也可以在语言层面上翻译 Flutter 的实现，使用 .Net Bridge 实现「推送」功能（目前 .Net 还不支持推送）。
 
-.Net SDK 是「直接实现」的，好处如下：
-- 可以在 Unity Editor 环境下（Windows/MacOS）直接开发；反之如果依赖于 Platform，则需要打包成 Xcode/Android Studio 工程，再编译到 iOS/Android 上。 
+React Native 等其他跨平台框架也类似。
