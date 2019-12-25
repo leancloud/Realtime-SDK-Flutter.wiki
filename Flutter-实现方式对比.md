@@ -99,6 +99,21 @@ Flutter 和 Native 中的对象间没有引用关系，导致生命周期不一�
 ## 直接实现
 
 Flutter 提供具体实现；Native 提供平台数据和特性。
+Flutter 侧提供「一致」的策略，如应用切到后台，立刻断开 RTM 长连接；恢复前台后，立刻重连。
+
+### Flutter
+
+- 框架，接口，事件设计（需要把其他平台 SDK 复制一份）
+- 断线重连策略
+- 协议解析
+- 消息的持久化（可二期开发）
+
+### Native
+
+- Android 需要提供一个独立的 PushService，包括后台长连接和厂商推送功能，可通过提供 FlutterApplication 做初始化。
+- iOS 需要注册 APNs，提供 Device Token 的获取和缓存功能。
+
+### MethodChannel
 
 
 
