@@ -7,6 +7,7 @@ Flutter 提供接口和事件的封装；Native 提供具体实现。
 由于 Flutter 与 Native 通信支持基础类型和 List，Map 参数。所以，自定义类型将通过 Map 方式通信，则 Flutter 需要针对自定义类型做序列化支持；Native Bridge 也需要将原生的自定义类型。
 
 ```dart
+// Dart 会话类
 class Conversation {
   String id;
   String name;
@@ -23,6 +24,7 @@ class Conversation {
   }
 }
 
+// Dart 用户类
 class Client {
   Future<Conversation> createConversation(String name, List<String> memberIdList, { bool isUnique = true, Map<String, dynamic> attributeMap }) async {
     try {
@@ -42,6 +44,7 @@ class Client {
 ```
 
 ```java
+// Java 桥接方法
 @Override
 public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
   if (call.method.equals("createConversation")) {
