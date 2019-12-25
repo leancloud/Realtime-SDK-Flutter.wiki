@@ -31,9 +31,10 @@ class Client {
       Map<String, dynamic> args = {
         { 'name', name },
         { 'memberIdList', memberIdList },
+        // 如果参数中包含自定义类型，这里要序列化为 Map，比较麻烦
         ...
       };
-      Map<String, dynamic> conversationData = await platform.invokeMethod('createConversation', );
+      Map<String, dynamic> conversationData = await platform.invokeMethod('createConversation', args);
       Conversation conversation = Conversation.from(conversationData);
       return conversation;
     } on PlatformException catch (e) {
@@ -66,22 +67,32 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
         }
       }
     });
-    result.success("Android " + android.os.Build.VERSION.RELEASE);
   } else {
     result.notImplemented();
   }
 }
 ```
 
-### 接口调用
+```objc
+// iOS 桥接方法
+// 略，这里主要体现还需要和 java 相等的工作量
+```
 
-### 事件回调
+### 接口调用 / 事件回调
 
-### 问题
+开发点基本上与「序列化」部分类似。
 
-- 对象的生命周期不一致
-- Flutter 和 Native 中要保持相同的映射关系，需要通过 id 来查询
-- MethodCall 都变成了「静态方法」
+### 问题总结
+
+#### MethodChannel 静态性
+
+由于 Flutter 对象和 Native 对象没有引用关系，**只能靠 id 映射**。
+所以，如果要修改消息，在 Native Bridge 层，需要知道 Client Id，Conversation Id，Message Id 所有链条参数，才能在内存缓存中找到具体的消息对象。
+
+#### 对象的生命周期
+
+Flutter 和 Native 中的对象间没有引用关系，导致生命周期不一致。
+所以对于两侧的通信，都属于「无状态」调用。
 
 ## 直接实现
 
@@ -91,6 +102,7 @@ Flutter 提供具体实现；Native 提供平台数据和特性。
 
 ## 调试及测试
 
-
+- 代理方式的调试，需要有 Native 支持.
+- 直接实现可直接通过 flutter 单元测试完成大部分，平台相关部分需要 Native 支持（如推送）。
 
 ## 关于跨平台其他需求，如 C#
