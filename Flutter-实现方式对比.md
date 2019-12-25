@@ -36,7 +36,7 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
     ...
     // Native 中间层需要缓存 AVIMClient 对象
     AVIMClient client = getIMClient(clientId);
-    client.createConversation(memberIdList, name, .... new AVIMConversationCreatedCallback() {
+    client.createConversation(memberIdList, name, ..., new AVIMConversationCreatedCallback() {
       @Override
       public void done(AVIMConversation conversation, AVIMException e) {
         if (e == null) {
