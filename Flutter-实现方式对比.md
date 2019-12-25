@@ -22,6 +22,23 @@ class Conversation {
     ...
   }
 }
+
+class Client {
+  Future<Conversation> createConversation(String name, List<String> memberIdList, { bool isUnique = true, Map<String, dynamic> attributeMap }) async {
+    try {
+      Map<String, dynamic> args = {
+        { 'name', name },
+        { 'memberIdList', memberIdList },
+        ...
+      };
+      Map<String, dynamic> conversationData = await platform.invokeMethod('createConversation', );
+      Conversation conversation = Conversation.from(conversationData);
+      return conversation;
+    } on PlatformException catch (e) {
+      ...
+    }
+  }
+}
 ```
 
 ```java
