@@ -6,7 +6,14 @@ Flutter 提供接口和事件的封装；Platform 提供具体实现。
 
 ### Flutter
 
+- 框架，接口，事件设计（需要把其他平台 SDK 复制一份）
+- Flutter 与 Platform 之间「协议」的制定和开发（函数名，参数名）
+- 自定义类型的序列化（与 Platform 通信）
+
 ### Platform
+
+- Flutter 与 Platform 之间「协议」的制定和开发（函数名，参数名）
+- 自定义类型的序列化（与 Flutter 通信）
 
 ### 代码示例
 
