@@ -29,6 +29,8 @@ class Client {
   Future<Conversation> createConversation(String name, List<String> memberIdList, { bool isUnique = true, Map<String, dynamic> attributeMap }) async {
     try {
       Map<String, dynamic> args = {
+        // 由于没有 Client 引用，所以需要额外传递
+        { 'clientId', clientId },
         { 'name', name },
         { 'memberIdList', memberIdList },
         // 如果参数中包含自定义类型，这里要序列化为 Map，比较麻烦
@@ -105,4 +107,7 @@ Flutter 提供具体实现；Native 提供平台数据和特性。
 - 代理方式的调试，需要有 Native 支持.
 - 直接实现可直接通过 flutter 单元测试完成大部分，平台相关部分需要 Native 支持（如推送）。
 
-## 关于跨平台其他需求，如 C#
+## 关于跨平台其他需求，如 .Net
+
+.Net SDK 是「直接实现」的，好处如下：
+- 可以在 Unity Editor 环境下（Windows/MacOS）直接开发；反之如果依赖于 Native，则需要打包成 xcode 工程，再编译到 iOS 上。 
