@@ -341,7 +341,7 @@ double duration;
 GeoPoint location;
 ```
 
-### RecalledMessage : Message
+### RecalledMessage : TypedMessage
 
 ## 其他
 
