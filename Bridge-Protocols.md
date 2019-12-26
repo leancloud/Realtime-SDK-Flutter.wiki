@@ -1,4 +1,6 @@
-## 数据结构定义
+## 数据结构
+
+以下是一些常用的数据结构。
 
 ### Error
 
@@ -9,7 +11,7 @@
   // 以下是可选项
   ‘appCode’: Int,
   ‘appMsg’: String,
-  ‘detail’: String
+  ‘detail’: String,
   … …
 }
 ```
@@ -43,7 +45,7 @@
   ‘joined’: Bool,             // 系统会话独有，表示 client 是否订阅了该会话
   ‘temp’: Bool,               // temporary
   ‘ttl’: Int,                 // temporary TTL
-  // 以下属于 Last Message
+  // 以下是 Last Message 的数据，特定查询选项返回
   ‘conv_type’: Int,           // 1：一般会话，2：暂态会话，3：系统会话，4：临时会话
   ‘msg’: String,              // 消息的内容
   ‘bin’: Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
@@ -52,7 +54,7 @@
   ‘msg_timestamp’: Int,       // 消息时间戳
   ‘patch_timestamp’: Int,     // 消息被修改的时间戳
   ‘mention_all’: Bool,        // 是否 @ 全员
-  ‘mention_pids’: [String]    // 被 @ 的成员
+  ‘mention_pids’: [String],   // 被 @ 的成员
   … …
 }
 ```
@@ -76,6 +78,34 @@
 }
 ```
 
+### TypedMessageContentFormat
+
+TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
+
+```
+{
+  ‘_lctype’: Int,
+  ‘_lctext’: String,
+  ‘_lcattrs’: {},
+  ‘_lcfile’: {
+    ‘objId’: String,
+    ‘url’: String,
+    ‘metaData’: {
+      ‘width’: Double,
+      ‘height’: Double,
+      ‘duration’: Double,
+      ‘size’: Double,
+      ‘format’: String
+    },
+  },
+  ‘_lcloc’: {
+    ‘latitude’: Double,
+    ‘longitude’: Double
+  },
+  … …
+}
+```
+
 ## Client
 
 ### 构造实例
@@ -85,7 +115,7 @@
 方法参数：
 ```
 {
-  ‘id’: String,
+  ‘clientId’: String,
   ‘tag’: String // 可选项
 }
 ```
@@ -104,7 +134,7 @@
 参数：
 ```
 {
-  ‘id’: String
+  ‘clientId’: String
 }
 ```
 
@@ -117,7 +147,7 @@
 参数：
 ```
 {
-  ‘id’: String,
+  ‘clientId’: String,
   ‘force’: Bool,
   ‘sign’: Signature // 可选项
 }
@@ -137,7 +167,7 @@
 参数：
 ```
 {
-  ‘id’: String
+  ‘clientId’: String
 }
 ```
 
@@ -155,7 +185,7 @@
 参数：
 ```
 {
-  ‘id’: String,
+  ‘clientId’: String,
   ‘conv_type’: Int, // 1：一般会话，2：暂态会话，4：临时会话
   ‘m’: [String],
   ‘name’: String,   // 可选项
@@ -170,7 +200,7 @@
 ```
 {
   ‘success’: {
-    ‘id’: String, // 会话 ID
+    ‘convId’: String,
     ‘data’: ConversationRawData    
   },
   ‘error’: Error  // ‘success’ 存在时，无 error
@@ -190,9 +220,13 @@
   ‘options’: {
     ‘receipt’: Bool,
     ‘will’: Bool,
-    ‘priority’: Int, // 1：high，2：normal，3：low
+    ‘priority’: Int,   // 1：high，2：normal，3：low
     ‘pushData’: {}
   }
+  // 文件消息可选项
+  ‘filePath’: String,  // FileMessage 的 File 需要上传时，提供文件的本地路径
+  ‘fileData’: Bytes,   // FileMessage 的 File 需要上传时，提供文件的二进制数据
+  ‘fileFormat’: String // FileMessage 的 File 需要上传时，指定文件格式
 }
 ```
 
@@ -211,8 +245,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String,
+  ‘clientId’: String,
+  ‘convId’: String
 }
 ```
 
@@ -243,8 +277,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String
+  ‘clientId’: String,
+  ‘convId’: String
 }
 ```
 
@@ -266,8 +300,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String,
+  ‘clientId’: String,
+  ‘convId’: String,
   ‘start’: {
     ‘id’: String,
     ‘timestamp’: Int,
@@ -299,8 +333,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String,
+  ‘clientId’: String,
+  ‘convId’: String,
   ‘members’: [String],
   ‘op’: String,     // 使用 ‘add’ 和 ‘remove’ 来区别成员的增删
   ‘sign’: Signature // 可选项
@@ -316,9 +350,9 @@
       ‘pids’: [String],
       ‘error’: Error
     }],
-    ‘udate’: String
+    ‘udate’: String // 对应会话的 updatedAt，被更新时的时间戳
   },
-  ‘error’: Error // ‘success’ 存在时，无 error
+  ‘error’: Error    // ‘success’ 存在时，无 error
 }
 ```
 
@@ -329,8 +363,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String,
+  ‘clientId’: String,
+  ‘convId’: String,
   ‘op’: String // 使用 ‘mute’ 和 ‘unmute’ 来区别静音和取消静音
 }
 ```
@@ -344,9 +378,9 @@
       ‘pids’: [String],
       ‘error’: Error
     }],
-    ‘udate’: String
+    ‘udate’: String // 对应会话的 updatedAt，被更新时的时间戳
   },
-  ‘error’: Error // ‘success’ 存在时，无 error
+  ‘error’: Error    // ‘success’ 存在时，无 error
 }
 ```
 
@@ -357,16 +391,15 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String,
-  ‘data’: {},
+  ‘clientId’: String,
+  ‘convId’: String,
+  ‘data’: {}
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: ConversationRawData,
   ‘error’: Error // ‘success’ 存在时，无 error
 }
 ```
@@ -378,8 +411,8 @@
 参数：
 ```
 {
-  ‘id’: String,
-  ‘cid’: String
+  ‘clientId’: String,
+  ‘convId’: String
 }
 ```
 
@@ -398,7 +431,7 @@
 参数：
 ```
 {
-  ‘id’: String,
+  ‘clientId’: String,
   ‘where’: String,
   ‘sort’: String,
   ‘limit’: Int,
@@ -420,17 +453,17 @@
 
 ### 连接状态
 
-* `onOpened`, `{ ‘id’: String }`
-* `onResuming`, `{ ‘id’: String }`
-* `onDisconnected`, `{ ‘id’: String }`
-* `onClosed`, `{ ‘id’: String, ‘error’: Error }`
+* `onOpened`, `{ ‘clientId’: String }`
+* `onResuming`, `{ ‘clientId’: String }`
+* `onDisconnected`, `{ ‘clientId’: String }`
+* `onClosed`, `{ ‘clientId’: String, ‘error’: Error }`
 
 ### 会话和消息事件
 
 * `onNewConversationInstace`
   ```
   {
-    ‘id’: String,
+    ‘clientId’: String,
     ‘data’: ConversationRawData
   }
   ```
@@ -438,9 +471,9 @@
 * `onMembersChanged`
   ```
   {
-    ‘id’: String,
+    ‘clientId’: String,
     ‘cid’: String,
-    ‘op’: String, // joined, left, members-joined, members-left
+    ‘op’: String,  // joined, left, members-joined, members-left
     ‘m’: [String],
     ‘initBy’: String,
     ‘udate’: String
@@ -450,7 +483,7 @@
 * `onConversationDataUpdated`
   ```
   {
-    ‘id’: String,
+    ‘clientId’: String,
     ‘cid’: String,
     ‘attr’: {},
     ‘attrModified’: {},
@@ -462,7 +495,7 @@
 * `onLastMessageUpdated`
   ```
   {
-    ‘id’: String,
+    ‘clientId’: String,
     ‘cid’: String,
     ‘message’: MessageRawData
   }
@@ -471,7 +504,7 @@
 * `onUnreadMessageCountUpdated`
   ```
   {
-    ‘id’: String,
+    ‘clientId’: String,
     ‘cid’: String,
     ‘count’: Int,
     ‘mentioned’: Bool,
@@ -481,8 +514,7 @@
 * `onMessageReceived`
   ```
   {
-    ‘id’: String,
-    ‘cid’: String,
+    ‘clientId’: String,
     ‘message’: MessageRawData
   }
   ```
@@ -490,8 +522,7 @@
 * `onMessageUpdated`
   ```
   {
-    ‘id’: String,
-    ‘cid’: String,
+    ‘clientId’: String,
     ‘message’: MessageRawData,
     ‘patchCode’: Int,
     ‘patchReason’: String,
@@ -506,6 +537,6 @@
     ‘id’: String,   // 消息 ID
     ‘t’: Int,       // 消息时间戳
     ‘from’: String, // 被谁 ack 或 read
-    ‘read’: Bool    // ack 或 read
+    ‘read’: Bool    // `true` 为 read，`false` 为 ack
   }
   ```
