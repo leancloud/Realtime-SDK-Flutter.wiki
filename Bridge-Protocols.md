@@ -1,0 +1,511 @@
+## 数据结构定义
+
+### Error
+
+```
+{
+  ‘code’: Int,
+  ‘reason’: String,
+  // 以下是可选项
+  ‘appCode’: Int,
+  ‘appMsg’: String,
+  ‘detail’: String
+  … …
+}
+```
+
+### Signature
+
+```
+{
+  ‘s’: String,
+  ‘t’: Int,
+  ’n’: String
+}
+```
+
+### ConversationRawData
+
+```
+{
+  ‘objectId’: String,
+  ‘uniqueId’: String,
+  ’name’: String,
+  ‘c’: String,                // creator
+  ‘createdAt’: String,
+  ‘updatedAt’: String,
+  ‘attr’: {},                 // attributes
+  ‘m’: [String],              // members
+  ‘mu’: [String],             // muted members
+  ‘unique’: Bool,
+  ‘tr’: Bool,                 // transient
+  ‘sys’: Bool,                // system
+  ‘joined’: Bool,             // 系统会话独有，表示 client 是否订阅了该会话
+  ‘temp’: Bool,               // temporary
+  ‘ttl’: Int,                 // temporary TTL
+  // 以下属于 Last Message
+  ‘conv_type’: Int,           // 1：一般会话，2：暂态会话，3：系统会话，4：临时会话
+  ‘msg’: String,              // 消息的内容
+  ‘bin’: Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
+  ‘msg_mid’: String,          // 消息的 ID
+  ‘msg_from’: String,         // 消息由谁发送的
+  ‘msg_timestamp’: Int,       // 消息时间戳
+  ‘patch_timestamp’: Int,     // 消息被修改的时间戳
+  ‘mention_all’: Bool,        // 是否 @ 全员
+  ‘mention_pids’: [String]    // 被 @ 的成员
+  … …
+}
+```
+
+### MessageRawData
+
+```
+{
+  ‘cid’: String,             // 会话 ID
+  ‘id’: String,              // 消息 ID
+  ‘from’: String,            // 发送者 ID
+  ‘timestamp’: Int,          // 消息时间戳
+  ‘patchTimestamp’: Int,     // 消息补丁时间戳
+  ‘ackAt’: Int,              // 消息送达时间戳
+  ‘readAt’: Int,             // 消息已读时间戳
+  ‘mentionAll’: Bool,        // 是否 @ 全员
+  ‘mentionPids’: [String],   // 被 @ 的成员
+  ‘transient’: Bool,         // 暂态消息
+  ‘msg’: String,             // 消息内容
+  ‘binaryMsg’: Bytes         // 二进制消息内容
+}
+```
+
+## Client
+
+### 构造实例
+
+方法名称：`initClient`
+
+方法参数：
+```
+{
+  ‘id’: String,
+  ‘tag’: String // 可选项
+}
+```
+
+返回结果：
+```
+{
+  ‘error’: Error // 无 error 即成功
+}
+```
+
+### 释放实例
+
+方法名称：`deinitClient`
+
+参数：
+```
+{
+  ‘id’: String
+}
+```
+
+返回结果：`{}`
+
+### Open
+
+方法名称：`openClient`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘force’: Bool,
+  ‘sign’: Signature // 可选项
+}
+```
+
+返回结果：
+```
+{
+  ‘error’: Error // 无 error 即成功
+}
+```
+
+### Close
+
+方法名称：`closeClient`
+
+参数：
+```
+{
+  ‘id’: String
+}
+```
+
+返回结果：
+```
+{
+  ‘error’: Error // 无 error 即成功
+}
+```
+
+### 创建会话
+
+方法名称：`createConversation`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘conv_type’: Int, // 1：一般会话，2：暂态会话，4：临时会话
+  ‘m’: [String],
+  ‘name’: String,   // 可选项
+  ‘attr’: {},       // 可选项
+  ‘unique’: Bool,
+  ‘ttl’: Int,
+  ‘sign’: Signature // 可选项
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: {
+    ‘id’: String, // 会话 ID
+    ‘data’: ConversationRawData    
+  },
+  ‘error’: Error  // ‘success’ 存在时，无 error
+}
+```
+
+## Conversation
+
+### 发送消息
+
+方法名称：`sendMessage`
+
+参数：
+```
+{
+  ‘message’: MessageRawData,
+  ‘options’: {
+    ‘receipt’: Bool,
+    ‘will’: Bool,
+    ‘priority’: Int, // 1：high，2：normal，3：low
+    ‘pushData’: {}
+  }
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: MessageRawData,
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 阅读消息
+
+方法名称：`readMessage`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String,
+}
+```
+
+### 修改消息
+
+方法名称：`updateMessage`
+
+参数：
+```
+{
+  ‘oldMessage’: MessageRawData,
+  ‘newMessage’: MessageRawData
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: MessageRawData,
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### RCP
+
+方法名称：`getMessageReceipt`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: {
+    ‘maxReadTimestamp’: Int,
+    ‘maxAckTimestamp’: Int
+  },
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 查询消息
+
+方法名称：`queryMessage`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String,
+  ‘start’: {
+    ‘id’: String,
+    ‘timestamp’: Int,
+    ‘close’: Bool,
+  },
+  ‘end’: {
+    ‘id’: String,
+    ‘timestamp’: Int,
+    ‘close’: Bool,
+  },
+  ‘direction’: Int, // 1：newToOld，2：oldToNew
+  ‘limit’: Int,
+  ‘type’: Int,
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: [MessageRawData],
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 更新成员
+
+方法名称：`updateMembers`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String,
+  ‘members’: [String],
+  ‘op’: String,     // 使用 ‘add’ 和 ‘remove’ 来区别成员的增删
+  ‘sign’: Signature // 可选项
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: {
+    ‘allowedPids’: [String],
+    ‘failedPids’: [{
+      ‘pids’: [String],
+      ‘error’: Error
+    }],
+    ‘udate’: String
+  },
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 会话静音
+
+方法名称：`muteConversation`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String,
+  ‘op’: String // 使用 ‘mute’ 和 ‘unmute’ 来区别静音和取消静音
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: {
+    ‘allowedPids’: [String],
+    ‘failedPids’: [{
+      ‘pids’: [String],
+      ‘error’: Error
+    }],
+    ‘udate’: String
+  },
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 修改会话属性
+
+方法名称：`updateConversation`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String,
+  ‘data’: {},
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: ConversationRawData,
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+### 聊天室获取在线人数
+
+方法名称：`getOnlineMembersCount`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘cid’: String
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: Int,
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+## 查询会话
+
+方法名称：`queryConversation`
+
+参数：
+```
+{
+  ‘id’: String,
+  ‘where’: String,
+  ‘sort’: String,
+  ‘limit’: Int,
+  ‘skip’: Int,
+  ‘flag’: Int,
+  ‘tempConvIds’: [String]
+}
+```
+
+返回结果：
+```
+{
+  ‘success’: [ConversationRawData],
+  ‘error’: Error // ‘success’ 存在时，无 error
+}
+```
+
+## 事件通知
+
+### 连接状态
+
+* `onOpened`, `{ ‘id’: String }`
+* `onResuming`, `{ ‘id’: String }`
+* `onDisconnected`, `{ ‘id’: String }`
+* `onClosed`, `{ ‘id’: String, ‘error’: Error }`
+
+### 会话和消息事件
+
+* `onNewConversationInstace`
+  ```
+  {
+    ‘id’: String,
+    ‘data’: ConversationRawData
+  }
+  ```
+
+* `onMembersChanged`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘op’: String, // joined, left, members-joined, members-left
+    ‘m’: [String],
+    ‘initBy’: String,
+    ‘udate’: String
+  }
+  ```
+
+* `onConversationDataUpdated`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘attr’: {},
+    ‘attrModified’: {},
+    ‘initBy’: String,
+    ‘udate’: String
+  }
+  ```
+
+* `onLastMessageUpdated`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘message’: MessageRawData
+  }
+  ```
+
+* `onUnreadMessageCountUpdated`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘count’: Int,
+    ‘mentioned’: Bool,
+  }
+  ```
+
+* `onMessageReceived`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘message’: MessageRawData
+  }
+  ```
+
+* `onMessageUpdated`
+  ```
+  {
+    ‘id’: String,
+    ‘cid’: String,
+    ‘message’: MessageRawData,
+    ‘patchCode’: Int,
+    ‘patchReason’: String,
+  }
+  ```
+
+* `onMessageDeliveredOrRead`
+  ```
+  {
+    ‘clientId’: String,
+    ‘cid’: String,
+    ‘id’: String,   // 消息 ID
+    ‘t’: Int,       // 消息时间戳
+    ‘from’: String, // 被谁 ack 或 read
+    ‘read’: Bool    // ack 或 read
+  }
+  ```
