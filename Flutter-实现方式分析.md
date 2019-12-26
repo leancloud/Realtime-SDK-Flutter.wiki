@@ -204,6 +204,10 @@ public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
 }
 ```
 
+### 问题总结
+
+- LeanCloud 提供的 FlutterApplication 和 FlutterAppDelegate 可能会和用户的继承关系有冲突，所以需要允许用户自行初始化。
+
 ## 其他跨平台方案的经验
 
 .Net 在 Unity 中扮演的角色和 Flutter 差不多，我们使用 .Net 重新开发了一套 SDK 带来的好处是用户可以在 Unity Editor 中就可以直接调试（基于 .Net 在 Windows/MacOS 的实现），而不必打包成 Xcode/Android Studio 工程，再编译到设备上测试。
