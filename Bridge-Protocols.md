@@ -6,13 +6,9 @@
 
 ```
 {
-  ‘code’: Int,
-  ‘reason’: String,
-  // 以下是可选项
-  ‘appCode’: Int,
-  ‘appMsg’: String,
-  ‘detail’: String,
-  … …
+  ‘code’: String,    // 必需
+  ‘message’: String, // 可选
+  ‘details’: dynamic // 可选
 }
 ```
 
