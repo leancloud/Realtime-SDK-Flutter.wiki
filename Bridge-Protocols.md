@@ -104,38 +104,6 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 
 ## Client
 
-### 构造实例
-
-方法名称：`initClient`
-
-方法参数：
-```
-{
-  ‘clientId’: String,
-  ‘tag’: String // 可选项
-}
-```
-
-返回结果：
-```
-{
-  ‘error’: Error // 无 error 即成功
-}
-```
-
-### 释放实例
-
-方法名称：`deinitClient`
-
-参数：
-```
-{
-  ‘clientId’: String
-}
-```
-
-返回结果：`{}`
-
 ### Open
 
 方法名称：`openClient`
@@ -144,7 +112,8 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   ‘clientId’: String,
-  ‘force’: Bool,
+  ‘tag’: String,    // 可选项
+  ‘force’: Bool,    // 可选项
   ‘sign’: Signature // 可选项
 }
 ```
