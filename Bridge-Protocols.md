@@ -6,9 +6,9 @@
 
 ```
 {
-  ‘code’: String,    // 必需
-  ‘message’: String, // 可选
-  ‘details’: dynamic // 可选
+  'code': String,    // 必需
+  'message': String, // 可选
+  'details': dynamic // 可选
 }
 ```
 
@@ -16,9 +16,9 @@
 
 ```
 {
-  ‘s’: String,
-  ‘t’: Int,
-  ’n’: String
+  's': String,
+  't': Int,
+  'n': String
 }
 ```
 
@@ -26,31 +26,31 @@
 
 ```
 {
-  ‘objectId’: String,
-  ‘uniqueId’: String,
-  ’name’: String,
-  ‘c’: String,                // creator
-  ‘createdAt’: String,
-  ‘updatedAt’: String,
-  ‘attr’: {},                 // attributes
-  ‘m’: [String],              // members
-  ‘mu’: [String],             // muted members
-  ‘unique’: Bool,
-  ‘tr’: Bool,                 // transient
-  ‘sys’: Bool,                // system
-  ‘joined’: Bool,             // 系统会话独有，表示 client 是否订阅了该会话
-  ‘temp’: Bool,               // temporary
-  ‘ttl’: Int,                 // temporary TTL
+  'objectId': String,
+  'uniqueId': String,
+  'name': String,
+  'c': String,                // creator
+  'createdAt': String,
+  'updatedAt': String,
+  'attr': {},                 // attributes
+  'm': [String],              // members
+  'mu': [String],             // muted members
+  'unique': Bool,
+  'tr': Bool,                 // transient
+  'sys': Bool,                // system
+  'joined': Bool,             // 系统会话独有，表示 client 是否订阅了该会话
+  'temp': Bool,               // temporary
+  'ttl': Int,                 // temporary TTL
   // 以下是 Last Message 的数据，特定查询选项返回
-  ‘conv_type’: Int,           // 1：一般会话，2：暂态会话，3：系统会话，4：临时会话
-  ‘msg’: String,              // 消息的内容
-  ‘bin’: Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
-  ‘msg_mid’: String,          // 消息的 ID
-  ‘msg_from’: String,         // 消息由谁发送的
-  ‘msg_timestamp’: Int,       // 消息时间戳
-  ‘patch_timestamp’: Int,     // 消息被修改的时间戳
-  ‘mention_all’: Bool,        // 是否 @ 全员
-  ‘mention_pids’: [String],   // 被 @ 的成员
+  'conv_type': Int,           // 1：一般会话，2：暂态会话，3：系统会话，4：临时会话
+  'msg': String,              // 消息的内容
+  'bin': Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
+  'msg_mid': String,          // 消息的 ID
+  'msg_from': String,         // 消息由谁发送的
+  'msg_timestamp': Int,       // 消息时间戳
+  'patch_timestamp': Int,     // 消息被修改的时间戳
+  'mention_all': Bool,        // 是否 @ 全员
+  'mention_pids': [String],   // 被 @ 的成员
   … …
 }
 ```
@@ -59,18 +59,18 @@
 
 ```
 {
-  ‘cid’: String,             // 会话 ID
-  ‘id’: String,              // 消息 ID
-  ‘from’: String,            // 发送者 ID
-  ‘timestamp’: Int,          // 消息时间戳
-  ‘patchTimestamp’: Int,     // 消息补丁时间戳
-  ‘ackAt’: Int,              // 消息送达时间戳
-  ‘readAt’: Int,             // 消息已读时间戳
-  ‘mentionAll’: Bool,        // 是否 @ 全员
-  ‘mentionPids’: [String],   // 被 @ 的成员
-  ‘transient’: Bool,         // 暂态消息
-  ‘msg’: String,             // 消息内容
-  ‘binaryMsg’: Bytes         // 二进制消息内容
+  'cid': String,             // 会话 ID
+  'id': String,              // 消息 ID
+  'from': String,            // 发送者 ID
+  'timestamp': Int,          // 消息时间戳
+  'patchTimestamp': Int,     // 消息补丁时间戳
+  'ackAt': Int,              // 消息送达时间戳
+  'readAt': Int,             // 消息已读时间戳
+  'mentionAll': Bool,        // 是否 @ 全员
+  'mentionPids': [String],   // 被 @ 的成员
+  'transient': Bool,         // 暂态消息
+  'msg': String,             // 消息内容
+  'binaryMsg': Bytes         // 二进制消息内容
 }
 ```
 
@@ -80,23 +80,23 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 
 ```
 {
-  ‘_lctype’: Int,
-  ‘_lctext’: String,
-  ‘_lcattrs’: {},
-  ‘_lcfile’: {
-    ‘objId’: String,
-    ‘url’: String,
-    ‘metaData’: {
-      ‘width’: Double,
-      ‘height’: Double,
-      ‘duration’: Double,
-      ‘size’: Double,
-      ‘format’: String
+  '_lctype': Int,
+  '_lctext': String,
+  '_lcattrs': {},
+  '_lcfile': {
+    'objId': String,
+    'url': String,
+    'metaData': {
+      'width': Double,
+      'height': Double,
+      'duration': Double,
+      'size': Double,
+      'format': String
     },
   },
-  ‘_lcloc’: {
-    ‘latitude’: Double,
-    ‘longitude’: Double
+  '_lcloc': {
+    'latitude': Double,
+    'longitude': Double
   },
   … …
 }
@@ -111,17 +111,22 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘tag’: String,    // 可选项
-  ‘force’: Bool,    // 可选项
-  ‘sign’: Signature // 可选项
+  'clientId': String,
+  'tag': String,  // 可选项。
+  'force': Bool,  // 可选项，用于 `session` 的 `r` 域。
+  'sign': Signature,  // 可选项，用于 `session` 的 `s`，`t`，`n` 域。
+  'signRegistry': { 
+    'sessionOpen': Bool,  // 可选项，登陆签名。true 表示开启，其它表示不开启。
+    'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启。
+    'blacklist': Bool,  // 可选项，黑名单签名。true 表示开启，其它表示不开启。
+  } 
 }
 ```
 
 返回结果：
 ```
 {
-  ‘error’: Error // 无 error 即成功
+  'error': Error // 无 error 即成功
 }
 ```
 
@@ -132,14 +137,14 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String
+  'clientId': String
 }
 ```
 
 返回结果：
 ```
 {
-  ‘error’: Error // 无 error 即成功
+  'error': Error // 无 error 即成功
 }
 ```
 
@@ -150,25 +155,25 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘conv_type’: Int, // 1：一般会话，2：暂态会话，4：临时会话
-  ‘m’: [String],
-  ‘name’: String,   // 可选项
-  ‘attr’: {},       // 可选项
-  ‘unique’: Bool,
-  ‘ttl’: Int,
-  ‘sign’: Signature // 可选项
+  'clientId': String,
+  'conv_type': Int, // 1：一般会话，2：暂态会话，4：临时会话
+  'm': [String],
+  'name': String,   // 可选项
+  'attr': {},       // 可选项
+  'unique': Bool,
+  'ttl': Int,
+  'sign': Signature // 可选项
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: {
-    ‘convId’: String,
-    ‘data’: ConversationRawData    
+  'success': {
+    'convId': String,
+    'data': ConversationRawData    
   },
-  ‘error’: Error  // ‘success’ 存在时，无 error
+  'error': Error  // 'success' 存在时，无 error
 }
 ```
 
@@ -181,25 +186,25 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘message’: MessageRawData,
-  ‘options’: {
-    ‘receipt’: Bool,
-    ‘will’: Bool,
-    ‘priority’: Int,   // 1：high，2：normal，3：low
-    ‘pushData’: {}
+  'message': MessageRawData,
+  'options': {
+    'receipt': Bool,
+    'will': Bool,
+    'priority': Int,   // 1：high，2：normal，3：low
+    'pushData': {}
   }
   // 文件消息可选项
-  ‘filePath’: String,  // FileMessage 的 File 需要上传时，提供文件的本地路径
-  ‘fileData’: Bytes,   // FileMessage 的 File 需要上传时，提供文件的二进制数据
-  ‘fileFormat’: String // FileMessage 的 File 需要上传时，指定文件格式
+  'filePath': String,  // FileMessage 的 File 需要上传时，提供文件的本地路径
+  'fileData': Bytes,   // FileMessage 的 File 需要上传时，提供文件的二进制数据
+  'fileFormat': String // FileMessage 的 File 需要上传时，指定文件格式
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: MessageRawData,
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'success': MessageRawData,
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -210,8 +215,8 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String
+  'clientId': String,
+  'convId': String
 }
 ```
 
@@ -222,16 +227,16 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘oldMessage’: MessageRawData,
-  ‘newMessage’: MessageRawData
+  'oldMessage': MessageRawData,
+  'newMessage': MessageRawData
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: MessageRawData,
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'success': MessageRawData,
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -242,19 +247,19 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String
+  'clientId': String,
+  'convId': String
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: {
-    ‘maxReadTimestamp’: Int,
-    ‘maxAckTimestamp’: Int
+  'success': {
+    'maxReadTimestamp': Int,
+    'maxAckTimestamp': Int
   },
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -265,29 +270,29 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String,
-  ‘start’: {
-    ‘id’: String,
-    ‘timestamp’: Int,
-    ‘close’: Bool,
+  'clientId': String,
+  'convId': String,
+  'start': {
+    'id': String,
+    'timestamp': Int,
+    'close': Bool,
   },
-  ‘end’: {
-    ‘id’: String,
-    ‘timestamp’: Int,
-    ‘close’: Bool,
+  'end': {
+    'id': String,
+    'timestamp': Int,
+    'close': Bool,
   },
-  ‘direction’: Int, // 1：newToOld，2：oldToNew
-  ‘limit’: Int,
-  ‘type’: Int,
+  'direction': Int, // 1：newToOld，2：oldToNew
+  'limit': Int,
+  'type': Int,
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: [MessageRawData],
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'success': [MessageRawData],
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -298,26 +303,26 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String,
-  ‘members’: [String],
-  ‘op’: String,     // 使用 ‘add’ 和 ‘remove’ 来区别成员的增删
-  ‘sign’: Signature // 可选项
+  'clientId': String,
+  'convId': String,
+  'members': [String],
+  'op': String,     // 使用 'add' 和 'remove' 来区别成员的增删
+  'sign': Signature // 可选项
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: {
-    ‘allowedPids’: [String],
-    ‘failedPids’: [{
-      ‘pids’: [String],
-      ‘error’: Error
+  'success': {
+    'allowedPids': [String],
+    'failedPids': [{
+      'pids': [String],
+      'error': Error
     }],
-    ‘udate’: String // 对应会话的 updatedAt，被更新时的时间戳
+    'udate': String // 对应会话的 updatedAt，被更新时的时间戳
   },
-  ‘error’: Error    // ‘success’ 存在时，无 error
+  'error': Error    // 'success' 存在时，无 error
 }
 ```
 
@@ -328,24 +333,24 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String,
-  ‘op’: String // 使用 ‘mute’ 和 ‘unmute’ 来区别静音和取消静音
+  'clientId': String,
+  'convId': String,
+  'op': String // 使用 'mute' 和 'unmute' 来区别静音和取消静音
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: {
-    ‘allowedPids’: [String],
-    ‘failedPids’: [{
-      ‘pids’: [String],
-      ‘error’: Error
+  'success': {
+    'allowedPids': [String],
+    'failedPids': [{
+      'pids': [String],
+      'error': Error
     }],
-    ‘udate’: String // 对应会话的 updatedAt，被更新时的时间戳
+    'udate': String // 对应会话的 updatedAt，被更新时的时间戳
   },
-  ‘error’: Error    // ‘success’ 存在时，无 error
+  'error': Error    // 'success' 存在时，无 error
 }
 ```
 
@@ -356,16 +361,16 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String,
-  ‘data’: {}
+  'clientId': String,
+  'convId': String,
+  'data': {}
 }
 ```
 
 返回结果：
 ```
 {
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -376,16 +381,16 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘convId’: String
+  'clientId': String,
+  'convId': String
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: Int,
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'success': Int,
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -396,21 +401,21 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
-  ‘clientId’: String,
-  ‘where’: String,
-  ‘sort’: String,
-  ‘limit’: Int,
-  ‘skip’: Int,
-  ‘flag’: Int,
-  ‘tempConvIds’: [String]
+  'clientId': String,
+  'where': String,
+  'sort': String,
+  'limit': Int,
+  'skip': Int,
+  'flag': Int,
+  'tempConvIds': [String]
 }
 ```
 
 返回结果：
 ```
 {
-  ‘success’: [ConversationRawData],
-  ‘error’: Error // ‘success’ 存在时，无 error
+  'success': [ConversationRawData],
+  'error': Error // 'success' 存在时，无 error
 }
 ```
 
@@ -418,90 +423,90 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 
 ### 连接状态
 
-* `onOpened`, `{ ‘clientId’: String }`
-* `onResuming`, `{ ‘clientId’: String }`
-* `onDisconnected`, `{ ‘clientId’: String }`
-* `onClosed`, `{ ‘clientId’: String, ‘error’: Error }`
+* `onOpened`, `{ 'clientId': String }`
+* `onResuming`, `{ 'clientId': String }`
+* `onDisconnected`, `{ 'clientId': String }`
+* `onClosed`, `{ 'clientId': String, 'error': Error }`
 
 ### 会话和消息事件
 
 * `onNewConversationInstace`
   ```
   {
-    ‘clientId’: String,
-    ‘data’: ConversationRawData
+    'clientId': String,
+    'data': ConversationRawData
   }
   ```
 
 * `onMembersChanged`
   ```
   {
-    ‘clientId’: String,
-    ‘cid’: String,
-    ‘op’: String,  // joined, left, members-joined, members-left
-    ‘m’: [String],
-    ‘initBy’: String,
-    ‘udate’: String
+    'clientId': String,
+    'cid': String,
+    'op': String,  // joined, left, members-joined, members-left
+    'm': [String],
+    'initBy': String,
+    'udate': String
   }
   ```
 
 * `onConversationDataUpdated`
   ```
   {
-    ‘clientId’: String,
-    ‘cid’: String,
-    ‘attr’: {},
-    ‘attrModified’: {},
-    ‘initBy’: String,
-    ‘udate’: String
+    'clientId': String,
+    'cid': String,
+    'attr': {},
+    'attrModified': {},
+    'initBy': String,
+    'udate': String
   }
   ```
 
 * `onLastMessageUpdated`
   ```
   {
-    ‘clientId’: String,
-    ‘cid’: String,
-    ‘message’: MessageRawData
+    'clientId': String,
+    'cid': String,
+    'message': MessageRawData
   }
   ```
 
 * `onUnreadMessageCountUpdated`
   ```
   {
-    ‘clientId’: String,
-    ‘cid’: String,
-    ‘count’: Int,
-    ‘mentioned’: Bool,
+    'clientId': String,
+    'cid': String,
+    'count': Int,
+    'mentioned': Bool,
   }
   ```
 
 * `onMessageReceived`
   ```
   {
-    ‘clientId’: String,
-    ‘message’: MessageRawData
+    'clientId': String,
+    'message': MessageRawData
   }
   ```
 
 * `onMessageUpdated`
   ```
   {
-    ‘clientId’: String,
-    ‘message’: MessageRawData,
-    ‘patchCode’: Int,
-    ‘patchReason’: String,
+    'clientId': String,
+    'message': MessageRawData,
+    'patchCode': Int,
+    'patchReason': String,
   }
   ```
 
 * `onMessageDeliveredOrRead`
   ```
   {
-    ‘clientId’: String,
-    ‘cid’: String,
-    ‘id’: String,   // 消息 ID
-    ‘t’: Int,       // 消息时间戳
-    ‘from’: String, // 被谁 ack 或 read
-    ‘read’: Bool    // `true` 为 read，`false` 为 ack
+    'clientId': String,
+    'cid': String,
+    'id': String,   // 消息 ID
+    't': Int,       // 消息时间戳
+    'from': String, // 被谁 ack 或 read
+    'read': Bool    // `true` 为 read，`false` 为 ack
   }
   ```
