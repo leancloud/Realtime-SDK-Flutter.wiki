@@ -18,7 +18,7 @@
 {
   's': String,
   't': Int,
-  'n': String
+  'n': String,
 }
 ```
 
@@ -112,21 +112,20 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'tag': String,  // 可选项。
-  'force': Bool,  // 可选项，用于 `session` 的 `r` 域。
-  'sign': Signature,  // 可选项，用于 `session` 的 `s`，`t`，`n` 域。
+  'tag': String,           // 可选项
+  'force': Bool,           // 可选项，用于 `session` 的 `r` 域
+  'sign': Signature,       // 可选项，用于 `session` 的 `s`，`t`，`n` 域
   'signRegistry': { 
-    'sessionOpen': Bool,  // 可选项，登陆签名。true 表示开启，其它表示不开启。
-    'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启。
-    'blacklist': Bool,  // 可选项，黑名单签名。true 表示开启，其它表示不开启。
-  } 
+    'sessionOpen': Bool,   // 可选项，登陆签名。true 表示开启，其它表示不开启
+    'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启
+  },
 }
 ```
 
 返回结果：
 ```
 {
-  'error': Error // 无 error 即成功
+  'error': Error  // 无 error 即成功
 }
 ```
 
@@ -144,7 +143,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 返回结果：
 ```
 {
-  'error': Error // 无 error 即成功
+  'error': Error  // 无 error 即成功
 }
 ```
 
@@ -156,24 +155,20 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'conv_type': Int, // 1：一般会话，2：暂态会话，4：临时会话
-  'm': [String],
-  'name': String,   // 可选项
-  'attr': {},       // 可选项
-  'unique': Bool,
-  'ttl': Int,
-  'sign': Signature // 可选项
+  'conv_type': Int,   // `0`: 唯一一般会话, `1`: 一般会话, `2`: 暂态会话, `4`: 临时会话,
+  'm': [String],      // 可选项，会话成员
+  'name': String,     // 可选项，会话名称
+  'attr': {},         // 可选项，会话自定义属性
+  'ttl': Int,         // 可选项，临时会话的 ttl
+  'sign': Signature,  // 可选项
 }
 ```
 
 返回结果：
 ```
 {
-  'success': {
-    'convId': String,
-    'data': ConversationRawData    
-  },
-  'error': Error  // 'success' 存在时，无 error
+  'success': ConversationRawData,
+  'error': Error,  // 'success' 存在时，无 error
 }
 ```
 
@@ -508,5 +503,14 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     't': Int,       // 消息时间戳
     'from': String, // 被谁 ack 或 read
     'read': Bool    // `true` 为 read，`false` 为 ack
+  }
+  ```
+
+### 签名
+
+* `onSignSessionOpen`
+  ```
+  {
+    'clientId': String,
   }
   ```
