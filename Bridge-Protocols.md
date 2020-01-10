@@ -59,6 +59,7 @@
 
 ```
 {
+  'clientId': String,        // 当前 client 的 ID
   'cid': String,             // 会话 ID
   'id': String,              // 消息 ID
   'from': String,            // 发送者 ID
@@ -172,6 +173,26 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 }
 ```
 
+### 获取会话
+
+方法名称：`getConversation`
+
+参数：
+```
+{
+  'clientId': String,
+  'conversationId': String,
+}
+```
+
+返回结果：
+```
+{
+  'success': ConversationRawData,
+  'error': Error,  // 'success' 存在时，无 error
+}
+```
+
 ## Conversation
 
 ### 发送消息
@@ -185,13 +206,14 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'options': {
     'receipt': Bool,
     'will': Bool,
-    'priority': Int,   // 1：high，2：normal，3：low
-    'pushData': {}
-  }
-  // 文件消息可选项
-  'filePath': String,  // FileMessage 的 File 需要上传时，提供文件的本地路径
-  'fileData': Bytes,   // FileMessage 的 File 需要上传时，提供文件的二进制数据
-  'fileFormat': String // FileMessage 的 File 需要上传时，指定文件格式
+    'priority': Int,       // 1：high，2：normal，3：low
+    'pushData': {},
+  },
+  'file': {
+    'path': String,    // 可选项，上传本地文件
+    'data': Bytes,     // 可选项，上传二进制数据
+    'format': String,  // 可选项，指定文件格式
+  },
 }
 ```
 
@@ -211,7 +233,14 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'convId': String
+  'conversationId': String
+}
+```
+
+返回结果：
+```
+{
+  'error': Error  // 无 error 即成功
 }
 ```
 
@@ -223,7 +252,12 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'oldMessage': MessageRawData,
-  'newMessage': MessageRawData
+  'newMessage': MessageRawData,
+  'file': {
+    'path': String,    // 可选项，上传本地文件
+    'data': Bytes,     // 可选项，上传二进制数据
+    'format': String,  // 可选项，指定文件格式
+  },
 }
 ```
 
@@ -243,7 +277,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'convId': String
+  'conversationId': String
 }
 ```
 
@@ -252,7 +286,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 {
   'success': {
     'maxReadTimestamp': Int,
-    'maxAckTimestamp': Int
+    'maxDeliveredTimestamp': Int
   },
   'error': Error // 'success' 存在时，无 error
 }
@@ -266,7 +300,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'convId': String,
+  'conversationId': String,
   'start': {
     'id': String,
     'timestamp': Int,
