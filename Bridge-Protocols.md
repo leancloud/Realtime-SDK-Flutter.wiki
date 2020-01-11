@@ -333,10 +333,10 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'convId': String,
-  'members': [String],
-  'op': String,     // 使用 'add' 和 'remove' 来区别成员的增删
-  'sign': Signature // 可选项
+  'conversationId': String,
+  'm': [String],
+  'op': String,       // 使用 'add' 和 'remove' 来区别成员的增删
+  'sign': Signature,  // 可选项
 }
 ```
 
@@ -349,22 +349,23 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
       'pids': [String],
       'error': Error
     }],
-    'udate': String // 对应会话的 updatedAt，被更新时的时间戳
+    'm': [String],    // 会话成员被更新后的数据
+    'udate': String,  // 对应会话的 updatedAt，被更新时的时间戳
   },
-  'error': Error    // 'success' 存在时，无 error
+  'error': Error,     // 'success' 存在时，无 error
 }
 ```
 
 ### 会话静音
 
-方法名称：`muteConversation`
+方法名称：`muteToggle`
 
 参数：
 ```
 {
   'clientId': String,
-  'convId': String,
-  'op': String // 使用 'mute' 和 'unmute' 来区别静音和取消静音
+  'conversationId': String,
+  'op': String,  // 使用 'mute' 和 'unmute' 来区别静音和取消静音
 }
 ```
 
@@ -372,34 +373,31 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'success': {
-    'allowedPids': [String],
-    'failedPids': [{
-      'pids': [String],
-      'error': Error
-    }],
-    'udate': String // 对应会话的 updatedAt，被更新时的时间戳
+    'mu': [String],   // 会话静音成员被更新后的数据
+    'udate': String,  // 对应会话的 updatedAt，被更新时的时间戳
   },
-  'error': Error    // 'success' 存在时，无 error
+  'error': Error,     // 'success' 存在时，无 error
 }
 ```
 
 ### 修改会话属性
 
-方法名称：`updateConversation`
+方法名称：`updateData`
 
 参数：
 ```
 {
   'clientId': String,
-  'convId': String,
-  'data': {}
+  'conversationId': String,
+  'data': {},
 }
 ```
 
 返回结果：
 ```
 {
-  'error': Error // 'success' 存在时，无 error
+  'success': ConversationRawData,
+  'error': Error,  // 'success' 存在时，无 error
 }
 ```
 
@@ -411,7 +409,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'convId': String
+  'conversationId': String,
 }
 ```
 
@@ -419,7 +417,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'success': Int,
-  'error': Error // 'success' 存在时，无 error
+  'error': Error,  // 'success' 存在时，无 error
 }
 ```
 
