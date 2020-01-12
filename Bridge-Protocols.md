@@ -450,30 +450,23 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 
 ### 连接状态
 
-* `onOpened`, `{ 'clientId': String }`
-* `onResuming`, `{ 'clientId': String }`
-* `onDisconnected`, `{ 'clientId': String }`
-* `onClosed`, `{ 'clientId': String, 'error': Error }`
+* `onSessionOpen`, `{ 'clientId': String, }`
+* `onSessionResume`, `{ 'clientId': String, }`
+* `onSessionDisconnect`, `{ 'clientId': String, 'error': Error, }`  // 'error' 为可选项
+* `onSessionClose`, `{ 'clientId': String, 'error': Error, }`       // 'error' 为必需项
 
 ### 会话和消息事件
 
-* `onNewConversationInstace`
-  ```
-  {
-    'clientId': String,
-    'data': ConversationRawData
-  }
-  ```
-
-* `onMembersChanged`
+* `onConversationMembersUpdate`
   ```
   {
     'clientId': String,
     'cid': String,
-    'op': String,  // joined, left, members-joined, members-left
-    'm': [String],
+    'op': String,         // 'joined', 'left', 'members-joined', 'members-left'
+    'm': [String],        // 会话变动的成员
+    'members': [String],  // 会话最终的成员
     'initBy': String,
-    'udate': String
+    'udate': String,
   }
   ```
 
