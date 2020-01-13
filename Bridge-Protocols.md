@@ -59,25 +59,29 @@
 
 ```
 {
-  'clientId': String,        // 当前 client 的 ID
-  'cid': String,             // 会话 ID
-  'id': String,              // 消息 ID
-  'from': String,            // 发送者 ID
-  'timestamp': Int,          // 消息时间戳
-  'patchTimestamp': Int,     // 消息补丁时间戳
-  'ackAt': Int,              // 消息送达时间戳
-  'readAt': Int,             // 消息已读时间戳
-  'mentionAll': Bool,        // 是否 @ 全员
-  'mentionPids': [String],   // 被 @ 的成员
-  'transient': Bool,         // 暂态消息
-  'msg': String,             // 消息内容
-  'binaryMsg': Bytes         // 二进制消息内容
+  'clientId': String,                  // 当前 client 的 ID
+  'cid': String,                       // 会话 ID
+  'id': String,                        // 消息 ID
+  'from': String,                      // 发送者 ID
+  'timestamp': Int,                    // 消息时间戳
+  'patchTimestamp': Int,               // 消息补丁时间戳
+  'ackAt': Int,                        // 消息送达时间戳
+  'readAt': Int,                       // 消息已读时间戳
+  'mentionAll': Bool,                  // 是否 @ 全员
+  'mentionPids': [String],             // 被 @ 的成员
+  'transient': Bool,                   // 暂态消息
+  /* 
+    'msg', 'binaryMsg', 'typeMsgData' 三选一
+  */
+  'msg': String,                       // 消息内容
+  'binaryMsg': Bytes,                  // 二进制消息内容
+  'typeMsgData': TypeableMessageData,  // 类型消息的 JSON 数据
 }
 ```
 
-### TypedMessageContentFormat
+### TypeableMessageData
 
-TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
+TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 
 ```
 {
