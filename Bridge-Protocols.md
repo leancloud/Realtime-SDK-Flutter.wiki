@@ -434,7 +434,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'limit': Int,
   'skip': Int,
   'flag': Int,
-  'tempConvIds': [String]
+  'tempConvIds': [String],
 }
 ```
 
@@ -442,7 +442,7 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'success': [ConversationRawData],
-  'error': Error // 'success' 存在时，无 error
+  'error': Error,  // 'success' 存在时，无 error
 }
 ```
 
@@ -470,56 +470,59 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   }
   ```
 
-* `onConversationDataUpdated`
+* `onConversationDataUpdate`
   ```
   {
     'clientId': String,
     'cid': String,
     'attr': {},
     'attrModified': {},
+    'rawData': {},  // 会话的最终全量数据
     'initBy': String,
-    'udate': String
+    'udate': String,
   }
   ```
 
-* `onLastMessageUpdated`
+* `onLastMessageUpdate`
   ```
   {
     'clientId': String,
     'cid': String,
-    'message': MessageRawData
+    'message': MessageRawData,
   }
   ```
 
-* `onUnreadMessageCountUpdated`
+* `onUnreadMessageCountUpdate`
   ```
   {
     'clientId': String,
     'cid': String,
     'count': Int,
-    'mentioned': Bool,
+    'mention': Bool,
   }
   ```
 
-* `onMessageReceived`
+* `onMessageReceive`
   ```
   {
     'clientId': String,
-    'message': MessageRawData
+    'cid': String,
+    'message': MessageRawData,
   }
   ```
 
-* `onMessageUpdated`
+* `onMessageUpdate`
   ```
   {
     'clientId': String,
+    'cid': String,
     'message': MessageRawData,
     'patchCode': Int,
     'patchReason': String,
   }
   ```
 
-* `onMessageDeliveredOrRead`
+* `onMessageReceipt`
   ```
   {
     'clientId': String,
@@ -537,5 +540,11 @@ TypedMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
+  }
+  ```
+  返回值：
+  ```
+  {
+    'sign': Signature,
   }
   ```
