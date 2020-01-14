@@ -402,9 +402,9 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 }
 ```
 
-### 聊天室获取在线人数
+### 获取成员人数
 
-方法名称：`getOnlineMembersCount`
+方法名称：`countMembers`
 
 参数：
 ```
