@@ -118,7 +118,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 {
   'clientId': String,
   'tag': String,           // 可选项
-  'force': Bool,           // 可选项，用于 `session` 的 `r` 域
+  'r': Bool,               // 可选项，用于 `session` 的 `r` 域
   'signRegistry': { 
     'sessionOpen': Bool,   // 可选项，登陆签名。true 表示开启，其它表示不开启
     'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启
