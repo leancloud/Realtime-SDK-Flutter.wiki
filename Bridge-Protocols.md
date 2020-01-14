@@ -119,7 +119,6 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'clientId': String,
   'tag': String,           // 可选项
   'force': Bool,           // 可选项，用于 `session` 的 `r` 域
-  'sign': Signature,       // 可选项，用于 `session` 的 `s`，`t`，`n` 域
   'signRegistry': { 
     'sessionOpen': Bool,   // 可选项，登陆签名。true 表示开启，其它表示不开启
     'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启
@@ -165,7 +164,6 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'name': String,     // 可选项，会话名称
   'attr': {},         // 可选项，会话自定义属性
   'ttl': Int,         // 可选项，临时会话的 ttl
-  'sign': Signature,  // 可选项
 }
 ```
 
@@ -340,7 +338,6 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'conversationId': String,
   'm': [String],
   'op': String,       // 使用 'add' 和 'remove' 来区别成员的增删
-  'sign': Signature,  // 可选项
 }
 ```
 
@@ -544,6 +541,22 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
+  }
+  ```
+  返回值：
+  ```
+  {
+    'sign': Signature,
+  }
+  ```
+
+* `onSignConversation`
+  ```
+  {
+    'clientId': String,
+    'conversationId': String,
+    'targetIds': [String],
+    'action': String,  // 'create', 'invite', 'kick'
   }
   ```
   返回值：
