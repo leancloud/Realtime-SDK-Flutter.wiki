@@ -60,7 +60,7 @@
 ```
 {
   'clientId': String,                  // 当前 client 的 ID
-  'cid': String,                       // 会话 ID
+  'conversationId': String,            // 会话 ID
   'id': String,                        // 消息 ID
   'from': String,                      // 发送者 ID
   'timestamp': Int,                    // 消息时间戳
@@ -204,6 +204,8 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
+  'clientId': String,
+  'conversationId': String,
   'message': MessageRawData,
   'options': {
     'receipt': Bool,
@@ -253,6 +255,8 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 参数：
 ```
 {
+  'clientId': String,
+  'conversationId': String,
   'oldMessage': MessageRawData,
   'newMessage': MessageRawData,
   'file': {
@@ -462,7 +466,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'op': String,         // 'joined', 'left', 'members-joined', 'members-left'
     'm': [String],        // 会话变动的成员
     'members': [String],  // 会话最终的成员
@@ -475,7 +479,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'attr': {},
     'attrModified': {},
     'rawData': {},  // 会话的最终全量数据
@@ -488,7 +492,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'message': MessageRawData,
   }
   ```
@@ -497,7 +501,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'count': Int,
     'mention': Bool,
   }
@@ -507,7 +511,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'message': MessageRawData,
   }
   ```
@@ -516,7 +520,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'message': MessageRawData,
     'patchCode': Int,
     'patchReason': String,
@@ -527,7 +531,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'cid': String,
+    'conversationId': String,
     'id': String,   // 消息 ID
     't': Int,       // 消息时间戳
     'from': String, // 被谁 ack 或 read
