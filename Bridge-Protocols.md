@@ -41,8 +41,8 @@
   'joined': Bool,             // 系统会话独有，表示 client 是否订阅了该会话
   'temp': Bool,               // temporary
   'ttl': Int,                 // temporary TTL
+  'conv_type': Int,           // 必需；`1`: 一般会话, `2`: 暂态会话, `3`: 系统会话, `4`: 临时会话
   // 以下是 Last Message 的数据，特定查询选项返回
-  'conv_type': Int,           // 1：一般会话，2：暂态会话，3：系统会话，4：临时会话
   'msg': String,              // 消息的内容
   'bin': Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
   'msg_mid': String,          // 消息的 ID
