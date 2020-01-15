@@ -426,12 +426,12 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 ```
 {
   'clientId': String,
-  'where': String,
-  'sort': String,
-  'limit': Int,
-  'skip': Int,
-  'flag': Int,
-  'tempConvIds': [String],
+  'where': String,          // 可选，对象序列化为字符串，默认为包含自己的查询 '{"m": peerId}'
+  'sort': String,           // 可选，字符串，默认为 -lm，最近对话反序
+  'limit': Int,             // 可选，数字，默认10
+  'skip': Int,              // 可选，数字，默认0
+  'flag': Int,              // flag 可选，数字（bitflag），0001 - 不返回成员列表，0010 - 返回对话最近一条消息
+  'tempConvIds': [String],  // 可选，按对话 ID 来查询一个临时对话的信息
 }
 ```
 
