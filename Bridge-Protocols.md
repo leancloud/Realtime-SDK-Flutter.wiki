@@ -42,15 +42,7 @@
   'temp': Bool,               // temporary
   'ttl': Int,                 // temporary TTL
   'conv_type': Int,           // 必需；`1`: 一般会话, `2`: 暂态会话, `3`: 系统会话, `4`: 临时会话
-  // 以下是 Last Message 的数据，特定查询选项返回
-  'msg': String,              // 消息的内容
-  'bin': Bool,                // 为 `true` 时，`msg` 是二进制数据被 Base-64 编码后的 String
-  'msg_mid': String,          // 消息的 ID
-  'msg_from': String,         // 消息由谁发送的
-  'msg_timestamp': Int,       // 消息时间戳
-  'patch_timestamp': Int,     // 消息被修改的时间戳
-  'mention_all': Bool,        // 是否 @ 全员
-  'mention_pids': [String],   // 被 @ 的成员
+  'msg': MessageRawData,      // 可选项，会话的最新消息，只有当查询条件 `flag 可选，数字（bitflag）` 携带 `0010 - 返回对话最近一条消息` 条件时，才需携带消息数据
   … …
 }
 ```
