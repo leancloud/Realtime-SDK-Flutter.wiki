@@ -206,9 +206,12 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     'pushData': {},
   },
   'file': {
+    // 用户在 'path', 'data', 'url' 中选一个提供
     'path': String,    // 可选项，上传本地文件
     'data': Bytes,     // 可选项，上传二进制数据
+    'url': String,     // 可选项，外链 URL
     'format': String,  // 可选项，指定文件格式
+    'name': String,    // 可选项，URL 保留文件名
   },
 }
 ```
@@ -252,9 +255,12 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'oldMessage': MessageRawData,
   'newMessage': MessageRawData,
   'file': {
+    // 用户在 'path', 'data', 'url' 中选一个提供
     'path': String,    // 可选项，上传本地文件
     'data': Bytes,     // 可选项，上传二进制数据
+    'url': String,     // 可选项，外链 URL
     'format': String,  // 可选项，指定文件格式
+    'name': String,    // 可选项，URL 保留文件名
   },
 }
 ```
