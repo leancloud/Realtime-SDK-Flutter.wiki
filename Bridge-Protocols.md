@@ -424,6 +424,26 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 }
 ```
 
+### 更新会话状态
+
+方法名称：`updateStatus`
+
+参数：
+```
+{
+  'clientId': String,
+  'conversationId': String,
+  'unreadMessageMention': Bool,  // 可选项，用于更新 Native 会话的 `unread-message-mention` 属性
+}
+```
+
+返回结果：
+```
+{
+  'error': Error,  // 'success' 存在时，无 error
+}
+```
+
 ## 查询会话
 
 方法名称：`queryConversation`
