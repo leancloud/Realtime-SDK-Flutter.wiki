@@ -4,10 +4,10 @@ feature | C request | S response/notification | objc | swift | java | javascript
 登出 | session/close | session/closed | Client#close | Client#close | IMClient#close | xxx | xxx | -
 刷新 session token | session/refresh | session/refreshed | - | - | - | - | - | SDK 内部支持，不对外公开
 创建会话 | conv/start | conv/started | Client#createConversation | Client#createConversation | IMClient#createConversation | xxx | xxx | -
-会话加入成员 | conv/add | conv/added | Conversation#join / Conversation#addMembers | Conversation#join / Conversation#add(members) | Conversation#join | xxx | xxx | -
+会话加入成员 | conv/add | conv/added | Conversation#join / Conversation#addMembers | Conversation#join / Conversation#add(members) | Conversation#join / Conversation#addMembers | xxx | xxx | -
 加入会话通知 | - | conv/joined | conversation:invitedByClientId: | client(_:conversation:event:joined) | onInvited(client, conv, operator) | xxx | xxx | -
 (其它)成员加入会话通知 | - | conv/members-joined | conversation:membersAdded:byClientId: | client(_:conversation:event:membersJoined) | onMemberJoined(client, conv, members) | xxx | xxx | -
-会话移除成员 | conv/remove | conv/removed | Conversation#quit / Conversation#removeMembers | Conversation#leave / Conversation#remove(members) | Conversation#quit | xxx | xxx | -
+会话移除成员 | conv/remove | conv/removed | Conversation#quit / Conversation#removeMembers | Conversation#leave / Conversation#remove(members) | Conversation#quit / Conversation#kickMembers | xxx | xxx | -
 离开会话通知 | - | conv/left | conversation:kickedByClientId: | client(_:conversation:event:left) | onKicked(client, conv, operator) | xxx | xxx | -
 (其它)成员离开会话通知 | - | conv/members-left | conversation:membersRemoved:byClientId: | client(_:conversation:event:membersLeft) | onMemberLeft(client, conv, members) | xxx | xxx | -
 查询会话 | conv/query | conv/results | ConversationQuery#findConversations | ConversationQuery#findConversations | ConversationQuery#find | xxx | xxx | -
