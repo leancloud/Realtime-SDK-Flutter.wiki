@@ -20,7 +20,7 @@ feature | C request | S response/notification | objc | swift | java | javascript
 成员的会话属性更新通知 | - | conv/member-info-updated | conversation:didMemberInfoUpdateBy:memberId:role: | client(_:conversation:event:memberInfoChanged) | onMemberInfoUpdated(client, conv, memberInfo, attr, operator) | xxx | xxx | -
 关闭会话的离线推送通知 | conv/mute | conv/updated | Conversation#mute | Conversation#mute | Conversation#mute | xxx | xxx | -
 开启会话的离线推送通知 | conv/unmute | conv/updated | Conversation#unmute | Conversation#unmute | Conversation#unmute | xxx | xxx | -
-查询会话中成员接收消息状态 | conv/max-read | conv/max-read | Conversation#fetchReceiptTimestamps | Conversation#getMessageReceiptFlag | Not Support | xxx | xxx | -
+查询会话中成员接收消息状态 | conv/max-read | conv/max-read | Conversation#fetchReceiptTimestamps | Conversation#getMessageReceiptFlag | Conversation#fetchReceiptTimestamps | xxx | xxx | -
 发送消息 | direct | ack | Conversation#sendMessage | Conversation#send(message) | Conversation#sendMessage | xxx | xxx | -
 消息通知 | - | direct | conversation:didReceiveCommonMessage: / conversation:didReceiveTypedMessage: | client(_:conversation:event:(message:received)) | onMessage(msg, conv, client) | xxx | xxx | -
 消息回执通知 | - | rcp | conversation:didUpdateForKey:(LastReadAt, LastDeliveredAt) | client(_:conversation:event:(message:delivered, read)) | onMessageReceipt(msg, operator, conv, client) onLastDeliveredAtUpdated(client, conv) onLastReadAtUpdated(client, conv) | xxx | xxx | java: 通知里面无 read 标记，表示消息被接收，会同时触发 onMessageReceipt 和 onLastDeliveredAtUpdated 回调，通知里面有 read 标记，会触发 onLastReadAtUpdated 回调
