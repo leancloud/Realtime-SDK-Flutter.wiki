@@ -2,7 +2,7 @@
 ---|---|---|---|---|---|---|---|---|---
  登入 | session/open | session/opened | Client#open | Client#open | Client#open | IMClient#open | Realtime.createIMClient | xxx | - 
  登出 | session/close | session/closed | Client#close | Client#close | Client#close | IMClient#close | IMClient#close | xxx | - 
- 登出通知 | - | session/closed | onClose | client:didOfflineWithError: | client(_:event:sessionDidClose(error)) | xxx | xxx | xxx | - 
+ 登出通知 | - | session/closed | onClose | client:didOfflineWithError: | client(_:event:sessionDidClose(error)) | onClientOffline | (IMClient) CONFLICT | xxx | - 
  刷新 session token | session/refresh | session/refreshed | - | - | - | - | - | - | SDK 内部支持，不对外公开 
  创建会话 | conv/start | conv/started | Client#createConversation | Client#createConversation | Client#createConversation | IMClient#createConversation | IMClient#createConversation | xxx | - 
  会话加入成员 | conv/add | conv/added | Conversation#join / Conversation#addMembers | Conversation#join / Conversation#addMembers | Conversation#join / Conversation#add(members) | Conversation#join / Conversation#addMembers | Conversation#join / Conversation#add | xxx | - 
