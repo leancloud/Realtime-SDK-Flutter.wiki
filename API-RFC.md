@@ -1,4 +1,4 @@
-feature | C request | S response/notification | objc | swift | java | javascript | dotNet | comment
+feature | C request | S response/notification | objc | swift | java | javascript | flutter | comment
 ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----
 登入 | session/open | session/opened | Client#open | Client#open | IMClient#open | xxx | xxx | -
 登出 | session/close | session/closed | Client#close | Client#close | IMClient#close | xxx | xxx | -
