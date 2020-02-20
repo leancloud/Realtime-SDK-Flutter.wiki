@@ -440,7 +440,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 返回结果：
 ```
 {
-  'error': Error,  // 'success' 存在时，无 error
+  'error': Error,  // 无 error 表示成功
 }
 ```
 
@@ -540,8 +540,8 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     'clientId': String,
     'conversationId': String,
     'message': MessageRawData,
-    'patchCode': Int,
-    'patchReason': String,
+    'patchCode': Int,       // 可选项
+    'patchReason': String,  // 可选项
   }
   ```
 
