@@ -8,7 +8,7 @@
 {
   'code': String,    // 必需
   'message': String, // 可选
-  'details': dynamic // 可选
+  'details': dynamic // 可选，推荐使用 Object/Map 格式的数据
 }
 ```
 
@@ -41,8 +41,8 @@
   'joined': Bool,             // 系统会话独有，表示 client 是否订阅了该会话
   'temp': Bool,               // temporary
   'ttl': Int,                 // temporary TTL
-  'conv_type': Int,           // 必需；`1`: 一般会话, `2`: 暂态会话, `3`: 系统会话, `4`: 临时会话
-  'msg': MessageRawData,      // 可选项，会话的最新消息，只有当查询条件 `flag 可选，数字（bitflag）` 携带 `0010 - 返回对话最近一条消息` 条件时，才需携带消息数据
+  'conv_type': Int,           // 必需，`1`: 一般会话, `2`: 暂态会话, `3`: 系统会话, `4`: 临时会话
+  'msg': MessageRawData,      // 可选项，会话的最新消息，只有当查询条件「flag 可选，数字（bitflag）」携带「0010 - 返回对话最近一条消息」条件时，才需携带消息数据
   … …
 }
 ```
@@ -73,7 +73,7 @@
 
 ### TypeableMessageData
 
-TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
+TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
 
 ```
 {
@@ -112,8 +112,8 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'tag': String,           // 可选项
   'r': Bool,               // 可选项，用于 `session` 的 `r` 域
   'signRegistry': { 
-    'sessionOpen': Bool,   // 可选项，登陆签名。true 表示开启，其它表示不开启
-    'conversation': Bool,  // 可选项，会话签名。true 表示开启，其它表示不开启
+    'sessionOpen': Bool,   // 可选项，登陆签名。`true` 表示开启，其它表示不开启
+    'conversation': Bool,  // 可选项，会话签名。`true` 表示开启，其它表示不开启
   },
 }
 ```
@@ -202,7 +202,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'options': {
     'receipt': Bool,
     'will': Bool,
-    'priority': Int,       // 1：high，2：normal，3：low
+    'priority': Int,   // `1`: high, `2`: normal, `3`: low
     'pushData': {},
   },
   'file': {
@@ -273,9 +273,9 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 }
 ```
 
-### RCP
+### 获取消息回执时间戳
 
-方法名称：`getMessageReceipt`
+方法名称：`fetchReceiptTimestamp`
 
 参数：
 ```
@@ -288,11 +288,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 返回结果：
 ```
 {
-  'success': {
-    'maxReadTimestamp': Int,
-    'maxDeliveredTimestamp': Int
-  },
-  'error': Error // 'success' 存在时，无 error
+  'error': Error // 无 error 即成功
 }
 ```
 
@@ -315,7 +311,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     'timestamp': Int,
     'close': Bool,
   },
-  'direction': Int, // 1：newToOld，2：oldToNew
+  'direction': Int, // `1`: newToOld, `2`: oldToNew
   'limit': Int,
   'type': Int,
 }
@@ -339,7 +335,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   'clientId': String,
   'conversationId': String,
   'm': [String],
-  'op': String,       // 使用 'add' 和 'remove' 来区别成员的增删
+  'op': String,       // `add`: 增加成员, `remove`: 移除成员
 }
 ```
 
@@ -353,13 +349,13 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
       'error': Error
     }],
     'm': [String],    // 会话成员被更新后的数据
-    'udate': String,  // 对应会话的 updatedAt，被更新时的时间戳
+    'udate': String,  // 被更新时的 UTC 时间，ISO 格式
   },
   'error': Error,     // 'success' 存在时，无 error
 }
 ```
 
-### 会话静音
+### 会话离线推送静音
 
 方法名称：`muteToggle`
 
@@ -368,7 +364,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 {
   'clientId': String,
   'conversationId': String,
-  'op': String,  // 使用 'mute' 和 'unmute' 来区别静音和取消静音
+  'op': String,  // 'mute': 关闭会话离线推送, 'unmute': 开启会话离线推送
 }
 ```
 
@@ -377,7 +373,7 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 {
   'success': {
     'mu': [String],   // 会话静音成员被更新后的数据
-    'udate': String,  // 对应会话的 updatedAt，被更新时的时间戳
+    'udate': String,  // 被更新时的 UTC 时间，ISO 格式
   },
   'error': Error,     // 'success' 存在时，无 error
 }
@@ -421,26 +417,6 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
 {
   'success': Int,
   'error': Error,  // 'success' 存在时，无 error
-}
-```
-
-### 更新会话状态
-
-方法名称：`updateStatus`
-
-参数：
-```
-{
-  'clientId': String,
-  'conversationId': String,
-  'unreadMessageMention': Bool,  // 可选项，用于更新 Native 会话的 `unread-message-mention` 属性
-}
-```
-
-返回结果：
-```
-{
-  'error': Error,  // 无 error 表示成功
 }
 ```
 
@@ -488,8 +464,8 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     'op': String,         // 'joined', 'left', 'members-joined', 'members-left'
     'm': [String],        // 会话变动的成员
     'members': [String],  // 会话最终的成员
-    'initBy': String,
-    'udate': String,
+    'initBy': String,     // 执行此操作的成员
+    'udate': String,      // 被更新时的 UTC 时间，ISO 格式
   }
   ```
 
@@ -500,18 +476,19 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
     'conversationId': String,
     'attr': {},
     'attrModified': {},
-    'rawData': {},  // 会话的最终全量数据
-    'initBy': String,
-    'udate': String,
+    'rawData': {},     // 会话的最终全量数据
+    'initBy': String,  // 执行此操作的成员
+    'udate': String,   // 被更新时的 UTC 时间，ISO 格式
   }
   ```
 
-* `onLastMessageUpdate`
+* `onReceiptTimestampUpdate`
   ```
   {
     'clientId': String,
     'conversationId': String,
-    'message': MessageRawData,
+    't': Int,       // 消息时间戳，单位毫秒
+    'read': Bool    // `true` 为 read，`false` 为 ack
   }
   ```
 
@@ -545,18 +522,6 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   }
   ```
 
-* `onMessageReceipt`
-  ```
-  {
-    'clientId': String,
-    'conversationId': String,
-    'id': String,   // 消息 ID
-    't': Int,       // 消息时间戳
-    'from': String, // 被谁 ack 或 read
-    'read': Bool    // `true` 为 read，`false` 为 ack
-  }
-  ```
-
 ### 签名
 
 * `onSignSessionOpen`
@@ -576,9 +541,9 @@ TypeableMessage，它的 `msg` 序列化为 JSON 对象后的结构。
   ```
   {
     'clientId': String,
-    'conversationId': String,
+    'conversationId': String, // 'action' 为 `create` 时，无此项
     'targetIds': [String],
-    'action': String,  // 'create', 'invite', 'kick'
+    'action': String,         // `create`: 创建会话, `invite`: 会话增加成员, `kick`: 会话移除成员
   }
   ```
   返回值：
