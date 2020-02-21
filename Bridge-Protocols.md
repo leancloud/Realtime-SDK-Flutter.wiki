@@ -482,16 +482,6 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
   }
   ```
 
-* `onReceiptTimestampUpdate`
-  ```
-  {
-    'clientId': String,
-    'conversationId': String,
-    't': Int,       // 消息时间戳，单位毫秒
-    'read': Bool    // `true` 为 read，`false` 为 ack
-  }
-  ```
-
 * `onUnreadMessageCountUpdate`
   ```
   {
@@ -519,6 +509,18 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
     'message': MessageRawData,
     'patchCode': Int,       // 可选项
     'patchReason': String,  // 可选项
+  }
+  ```
+
+* `onMessageReceipt`
+  ```
+  {
+    'clientId': String,
+    'conversationId': String,
+    'id': String,   // 消息 ID
+    't': Int,       // 消息时间戳，单位毫秒
+    'from': String, // 被谁 ack 或 read
+    'read': Bool    // `true` 为 read，`false` 为 ack
   }
   ```
 
