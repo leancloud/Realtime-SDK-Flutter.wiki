@@ -492,6 +492,16 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
   }
   ```
 
+* `onLastReceiptTimestampUpdate`
+  ```
+  {
+    'clientId': String,
+    'conversationId': String,
+    'maxReadTimestamp': Int,  // 可选项 
+    'maxAckTimestamp': Int,   // 可选项
+  }
+  ```
+
 * `onMessageReceive`
   ```
   {
