@@ -205,7 +205,7 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
     'priority': Int,   // `1`: high, `2`: normal, `3`: low
     'pushData': {},
   },
-  'file': {
+  'file': {            // 可选项
     // 用户在 'path', 'data', 'url' 中选一个提供
     'path': String,    // 可选项，上传本地文件
     'data': Bytes,     // 可选项，上传二进制数据
@@ -245,7 +245,7 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
 
 ### 修改消息
 
-方法名称：`updateMessage`
+方法名称：`patchMessage`
 
 参数：
 ```
@@ -253,14 +253,15 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
   'clientId': String,
   'conversationId': String,
   'oldMessage': MessageRawData,
-  'newMessage': MessageRawData,
-  'file': {
+  'newMessage': MessageRawData,  // 可选项，行为是「修改」时存在，行为是「撤回」时为 `nil`
+  'recall': Bool,                // 可选项，行为是「撤回」时为 `true`
+  'file': {                      // 可选项
     // 用户在 'path', 'data', 'url' 中选一个提供
-    'path': String,    // 可选项，上传本地文件
-    'data': Bytes,     // 可选项，上传二进制数据
-    'url': String,     // 可选项，外链 URL
-    'format': String,  // 可选项，指定文件格式
-    'name': String,    // 可选项，URL 保留文件名
+    'path': String,              // 可选项，上传本地文件
+    'data': Bytes,               // 可选项，上传二进制数据
+    'url': String,               // 可选项，外链 URL
+    'format': String,            // 可选项，指定文件格式
+    'name': String,              // 可选项，URL 保留文件名
   },
 }
 ```
@@ -511,12 +512,13 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
   }
   ```
 
-* `onMessageUpdate`
+* `onMessagePatch`
   ```
   {
     'clientId': String,
     'conversationId': String,
     'message': MessageRawData,
+    'recall': Bool,         // 可选项
     'patchCode': Int,       // 可选项
     'patchReason': String,  // 可选项
   }
