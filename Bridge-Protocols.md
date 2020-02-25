@@ -490,7 +490,7 @@ TypeableMessage 的字符串消息序列化为 JSON 对象后的结构。
     'conversationId': String,
     'count': Int,
     'mention': Bool,
-    'message': MessageRawData,  // 可选项，'count' 大于 `0` 为时必需
+    'message': MessageRawData,  // 可选项，'count' 大于 `0` 时为必需，表示最新消息
   }
   ```
 
