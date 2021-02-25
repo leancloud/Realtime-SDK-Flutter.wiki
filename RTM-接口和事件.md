@@ -54,10 +54,10 @@ Function onClientOffline(Client client, int code);
 
 // 会话相关，以下事件都包含 Client 和 Conversation 参数
 // 被拉黑
-Function onBlocked(String operatorId);
+Function onBlocked(Client client, Conversation conversation, String byClientID, DateTime atDate);
 
 // 被移除黑名单
-Function onUnblocked(String operatorId);
+Function onUnblocked(Client client, Conversation conversation, String byClientID, DateTime atDate);
 
 // 会话属性变化
 Function onInfoChanged(Map<String, dynamic> attributeMap, String operatorId);
@@ -69,13 +69,13 @@ Function onInvited(String operatorId);
 Function onKicked(String operatorId);
 
 // 被禁言
-Function onMuted(String operatorId);
+Function onMuted(Client client, Conversation conversation, String byClientID, DateTime atDate);
 
 // 被解除禁言
-Function onUnmuted(String operatorId);
+Function onUnmuted(Client client, Conversation conversation, String byClientID, DateTime atDate);
 
 // 会话成员被拉黑
-Function onMemberBlocked(List<String> memberIdList, String operatorId);
+Function onMembersBlocked(Client client, Conversation conversation,List members, String byClientID, DateTime atDate);
 
 // 会话成员信息变更，iOS 和 Android 参数不一样
 Function onMemberInfoUpdated();
@@ -87,13 +87,13 @@ Function onMemberJoined(List<String> memberIdList, String operatorId);
 Function onMemberLeft(List<String> memberIdList, String operatorId);
 
 // 会话成员被禁言
-Function onMemberMuted(List<String> memberIdList, String operatorId);
+Function onMembersMuted(Client client, Conversation conversation,List members, String byClientID, DateTime atDate);
 
 // 会话成员被移除黑名单
-Function onMemberUnblocked(List<String> memberIdList, String operatorId);
+Function onMembersUnBlocked(Client client, Conversation conversation,List members, String byClientID, DateTime atDate);
 
 // 会话成员被解除禁言
-Function onMemberUnmuted(List<String> memberIdList, String operatorId);
+Function onMembersUnmuted(Client client, Conversation conversation,List members, String byClientID, DateTime atDate);
 
 // 会话消息被撤回
 Function onMessageRecalled(Message message);
@@ -188,7 +188,16 @@ void updateAttribute(String key, dynamic value);
 Future<void> updateMessage(Message oldMessage, Message newMessage);
 
 // 拉黑某人
-Future<void> block(List<String> memberIdList);
+Future<MemberResult> blockMembers({Set<String> members})
+
+// 从黑名单移除某人
+Future<MemberResult> unblockMembers({Set<String> members})
+
+// 禁言某人
+Future<MemberResult> muteMembers({Set<String> members})
+
+// 解除禁言
+Future<MemberResult> unmuteMembers({Set<String> members})
 
 // 获取成员数量
 Future<int> getMemberCount();
@@ -200,10 +209,10 @@ Future<Message> getLastMessage();
 Future<MemberInfo> getMemberInfo(String memberId);
 
 // 获取黑名单
-Future<List<String>> getBlockedMemberIdList(int offset, int limit);
+Future<QueryMemberResult> queryBlockedMembers({int limit = 50, String next})
 
 // 获取禁言用户名单
-Future<List<String>> getMutedMemberIdList(int offset, int limit);
+Future<QueryMemberResult> queryMutedMembers({int limit = 50, String next})
 
 // 查询消息
 Future<List<Message>> queryMessageList({ int limit = 100 });
